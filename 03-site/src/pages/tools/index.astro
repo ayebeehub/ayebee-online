@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Device from '../../components/Device.astro';
+import ShelfList from '../../components/ShelfList.astro';
+import { ctx, shelfOrder } from '../../lib/site.mjs';
+const items = shelfOrder(ctx.items.filter(i => i.type === 'tool' && i.status !== 'retired'));
+---
+<Base page={{ kind: 'shelf', shelf: 'tools' }} nav="tools" description="Tools I needed and could not find, so I built them. Each one has a page saying what it does and whether it is the real thing or a demo.">
+  <div class="wrap inner">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/">The shelf</a><span aria-hidden="true">/</span><span aria-current="page">Tools</span></nav>
+    <h1 class="page-h1">Tools</h1>
+    <p class="lede">Things I needed and could not find, so I built them. Some are the real thing; the demos say so before you click.</p>
+    <div class="row row-tools" style="margin-top:24px">{items.map(it => <Device item={it} mode="link" />)}</div>
+    <div class="plank" aria-hidden="true"></div>
+    <ShelfList items={items} />
+  </div>
+</Base>

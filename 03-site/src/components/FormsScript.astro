@@ -1,0 +1,43 @@
+<script>
+  // Progressive enhancement for every form[data-ajax]: in-place confirmation, no redirect.
+  // Without JS the form still posts and the API answers with a small HTML page.
+  const DONE = {
+    '/api/contact': 'Got it. I read every one of these, usually with tea, occasionally with regret about my own code.',
+    '/api/waitlist': "You're on the list. One email when it ships, and that's the lot.",
+  };
+  const started = Date.now();
+  document.querySelectorAll<HTMLFormElement>('form[data-ajax]').forEach(form => {
+    const t = form.querySelector<HTMLInputElement>('input[name="t"]');
+    if (t) t.value = String(started);
+    const pg = form.querySelector<HTMLInputElement>('input[name="page"]');
+    if (pg) pg.value = location.pathname;
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = form.querySelector('.form-msg') as HTMLElement;
+      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      msg.classList.remove('err'); msg.textContent = '';
+      if (!form.checkValidity()) {
+        const bad = form.querySelector(':invalid') as HTMLInputElement | null;
+        msg.classList.add('err');
+        msg.textContent = bad?.type === 'email' ? 'That email address does not look right.' : 'A field is missing.';
+        bad?.focus();
+        return;
+      }
+      btn.disabled = true;
+      const action = form.getAttribute('action')!;
+      try {
+        const res = await fetch(action, { method: 'POST', headers: { accept: 'application/json' }, body: new URLSearchParams(new FormData(form) as any) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) throw new Error(data.error || 'failed');
+        const p = document.createElement('p');
+        p.className = 'done'; p.setAttribute('role', 'status'); p.tabIndex = -1;
+        p.textContent = DONE[action] || 'Done.';
+        form.replaceWith(p); p.focus();
+      } catch (err) {
+        btn.disabled = false;
+        msg.classList.add('err');
+        msg.textContent = 'That did not go through. Try again in a minute, or write to me on LinkedIn.';
+      }
+    });
+  });
+</script>

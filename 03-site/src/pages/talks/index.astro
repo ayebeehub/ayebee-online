@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { episodes, fmtDate, site } from '../../lib/site.mjs';
+---
+<Base page={{ kind: 'shelf', shelf: 'talks' }} nav="talks" ogImage="/og/ayebee-talks.png" description="AyeBee Talks: conversations, on YouTube. Every episode, with its notes.">
+  <div class="wrap inner">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/">The shelf</a><span aria-hidden="true">/</span><span aria-current="page">Talks</span></nav>
+    <h1 class="page-h1">AyeBee Talks</h1>
+    <p class="lede">Talks and short clips, on YouTube. Every one is listed here with its notes; the videos themselves live on the channel.</p>
+    <p style="margin:24px 0 40px"><a class="btn btn-solid btn-lg" href={`https://www.youtube.com/${site.youtube.handle}`} target="_blank" rel="me noopener noreferrer">The channel on YouTube ↗</a></p>
+    {episodes.length ? (
+      <ul class="ep-list">
+        {episodes.map(ep => (
+          <li><a href={`/talks/${ep.slug}/`}>
+            <img src={ep.thumbnail} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            <b>{ep.title}</b>
+            {ep.published && <span class="meta">{fmtDate(ep.published)}</span>}
+          </a></li>
+        ))}
+      </ul>
+    ) : <p class="empty">The episode list fills in from the channel feed each time the site is built. Until then, the channel itself is one click above.</p>}
+  </div>
+</Base>

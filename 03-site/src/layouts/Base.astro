@@ -1,0 +1,69 @@
+---
+// Every apex page. `page` is the kit's page descriptor ({ kind: 'make', slug } etc.): it drives the
+// title, description, canonical and JSON-LD through 02-seo-routing/lib/jsonld.mjs.
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { ctx, episodes, APEX } from '../lib/site.mjs';
+import { graphFor, metaFor } from '../../../02-seo-routing/lib/jsonld.mjs';
+
+const { page = null, title: tOverride, description: dOverride, canonical: cOverride, robots: rOverride,
+  ogImage: ogOverride, nav = null, bodyClass = '', schema = true } = Astro.props;
+const meta = page ? metaFor(ctx, page) : {};
+const title = tOverride ?? meta.title ?? 'AyeBee Online';
+const description = dOverride ?? meta.description ?? ctx.site.tagline + ': lessons, tools, experiments and talks, built in Bengaluru and hosted on my own server.';
+const canonical = cOverride ?? meta.canonical ?? null;
+const robots = rOverride ?? meta.robots ?? 'index, follow';
+const og = ogOverride ? (ogOverride.startsWith('http') ? ogOverride : APEX + ogOverride) : `${APEX}/og/default.png`;
+const json = page && schema ? JSON.stringify(graphFor(ctx, page, { episodes })).replace(/</g, '\\u003c') : null;
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta name="robots" content={robots} />
+  <meta name="author" content={ctx.site.owner.name} />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0A0A0B" />
+  <link rel="preload" href="/fonts/bricolage-800.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/dmmono-400.woff2" as="font" type="font/woff2" crossorigin />
+  <meta property="og:site_name" content="AyeBee Online" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {canonical && <meta property="og:url" content={canonical} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:image" content={og} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@AyeBee_me" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+  {json && <script type="application/ld+json" set:html={json} />}
+</head>
+<body class={bodyClass}>
+  <a class="skip" href="#main">Skip to the shelf</a>
+  <Header current={nav} />
+  <slot name="before" />
+  <main id="main"><slot /></main>
+  <Footer />
+  <script>
+    // mobile menu
+    const b = document.querySelector('.menu-btn');
+    const m = document.getElementById('mobile-menu');
+    b?.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!open));
+      if (open) m?.removeAttribute('data-open'); else m?.setAttribute('data-open', '');
+    });
+  </script>
+</body>
+</html>

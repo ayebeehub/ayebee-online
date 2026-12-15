@@ -1,0 +1,19 @@
+---
+// Posts to /api/contact (03-site/api, its own small container). Honeypot + time-to-submit, no captcha.
+const { id = 'contact-form' } = Astro.props;
+---
+<form class="form" id={id} method="post" action="/api/contact" data-ajax novalidate>
+  <label>Name<input class="field" type="text" name="name" autocomplete="name" required maxlength="120" /></label>
+  <label>Email<input class="field" type="email" name="email" autocomplete="email" required maxlength="200" /></label>
+  <label class="full">What's this about?
+    <select class="field" name="topic">
+      <option>Feedback</option><option>Collaboration</option><option>Something else</option>
+    </select>
+  </label>
+  <label class="full">Message<textarea class="field" name="message" rows="4" required maxlength="5000"></textarea></label>
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <input type="hidden" name="t" value="" />
+  <input type="hidden" name="page" value="" />
+  <button class="btn btn-solid btn-lg send" type="submit">Send</button>
+  <p class="form-msg" role="status" aria-live="polite"></p>
+</form>

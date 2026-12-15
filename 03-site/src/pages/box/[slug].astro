@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import BoxSet from '../../components/BoxSet.astro';
+import Spine from '../../components/Spine.astro';
+import ShelfList from '../../components/ShelfList.astro';
+import { ctx, LESSONS_HOME, boxBySlug } from '../../lib/site.mjs';
+export function getStaticPaths() { return ctx.boxes.map(b => ({ params: { slug: b.slug } })); }
+const box = boxBySlug(Astro.params.slug);
+const liveN = box.items.filter(i => i.status === 'live').length;
+---
+<Base page={{ kind: 'box', slug: box.slug }} nav="lessons" ogImage={`/og/box-${box.slug}.png`}>
+  <div class="wrap inner">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/">The shelf</a><span aria-hidden="true">/</span><a href={LESSONS_HOME}>Lessons</a><span aria-hidden="true">/</span><span aria-current="page">{box.name}</span></nav>
+    <p class="section-label">Box set · {liveN} live {liveN === 1 ? 'lesson' : 'lessons'}</p>
+    <h1 class="page-h1">{box.name}</h1>
+    {box.blurb && <p class="lede">{box.blurb}</p>}
+    <div class="lift-shelf" style="margin-top:32px;min-height:340px">
+      <div class="row" style="justify-content:flex-start;align-items:flex-end">
+        <BoxSet box={box} mode="link" cls="lifted" />
+        {box.items.map(it => <Spine item={it} mode="link" />)}
+      </div>
+      <div class="plank" aria-hidden="true"></div>
+    </div>
+    <h2 class="section-label" style="margin-top:48px">In this box, in order</h2>
+    <ShelfList items={box.items} />
+  </div>
+</Base>

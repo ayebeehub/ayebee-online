@@ -1,0 +1,11 @@
+---
+// A talk as a tape, labelled with the episode's YouTube thumbnail. Without episodes, the series itself.
+import { glyphSvg } from '../lib/glyphs.mjs';
+const { ep = null, series, mode = 'button', href = null } = Astro.props;
+const title = ep ? ep.title : series.name;
+const label = ep ? `AyeBee Talks episode: ${ep.title}` : `${series.name}, on YouTube`;
+const thumb = ep ? `<img src="${ep.thumbnail}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><svg class="play" viewBox="0 0 24 24" fill="#F2EFE8" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>` : glyphSvg('ayebee-talks', 36);
+const inner = `<span class="thumb">${thumb}</span><span class="cap"><b>${title.replace(/</g, '&lt;')}</b><span class="reels" aria-hidden="true"><i></i><i></i></span></span>`;
+---
+{mode === 'button' && <button type="button" class="obj tape" data-ep={ep ? ep.slug : ''} data-pick={ep ? '' : series.slug} aria-label={label} set:html={inner} />}
+{mode === 'link' && <a class="obj tape" href={href} aria-label={label} set:html={inner} />}

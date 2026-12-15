@@ -1,0 +1,16 @@
+---
+// An experiment as a game cartridge.
+import { glyphSvg } from '../lib/glyphs.mjs';
+import { ctx, noLabel, TYPE_LABEL, STATUS_LABEL, pageHref } from '../lib/site.mjs';
+const { item, mode = 'button', pressed = false, hero = false } = Astro.props;
+const live = item.status === 'live' && item.colors;
+const kind = ctx.cfg.applicationCategory?.[item.slug] === 'GameApplication' ? 'Game' : 'Experiment';
+const num = item.no == null ? (item.status === 'live' ? '' : 'Soon') : noLabel(item.no);
+const label = `${item.name}, ${kind}, ${STATUS_LABEL[item.status]}${num ? ', ' + num : ''}`;
+const style = live ? `background:${item.colors[0]};color:${item.colors[1]}` : '';
+const inner = `<span class="lbl">${glyphSvg(item.slug, 20)}${item.name}</span><span class="ridges"><i></i><i></i><i></i><i></i></span><span class="foot"><span class="kind">${kind.toUpperCase()}</span><span>${num}</span></span>`;
+const cls = `obj cart${live ? '' : ' building'}${hero ? ' hero-obj' : ''}`;
+---
+{mode === 'button' && <button type="button" class={cls} style={style} data-pick={item.slug} aria-pressed={pressed ? 'true' : 'false'} aria-label={label} set:html={inner} />}
+{mode === 'link' && <a class={cls} style={style} href={pageHref(item)} aria-label={label} set:html={inner} />}
+{mode === 'static' && <div class={cls} style={style} role="img" aria-label={label} set:html={inner} />}

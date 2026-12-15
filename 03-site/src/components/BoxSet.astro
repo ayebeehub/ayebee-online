@@ -1,0 +1,16 @@
+---
+// A box set: coloured label band with glyph, a window showing its spines, and its live count (live counts only).
+import { glyphSvg } from '../lib/glyphs.mjs';
+const { box, mode = 'button', expanded = false, cls: extra = '' } = Astro.props;
+const liveN = box.items.filter(i => i.status === 'live').length;
+const heights = [118, 104, 112, 98, 108];
+const label = `${box.name} box set, ${liveN} live ${liveN === 1 ? 'lesson' : 'lessons'}`;
+const minis = box.items.map((it, i) => it.status === 'live' && it.colors
+  ? '<span class="mini" style="height:' + heights[i % 5] + 'px;background:' + it.colors[0] + '"></span>'
+  : '<span class="mini dashed" style="height:' + heights[i % 5] + 'px"></span>').join('');
+const inner = `<span class="label" style="background:${box.color};color:${box.labelInk}">${glyphSvg('box-' + box.slug, 28)}${box.name}</span>` +
+  '<span class="window">' + minis + '</span>' +
+  `<span class="foot"><span>${liveN} live</span></span>`;
+---
+{mode === 'button' && <button type="button" class={`obj box ${extra}`} data-box={box.slug} aria-expanded={expanded ? 'true' : 'false'} aria-controls={`sub-${box.slug}`} aria-label={label} set:html={inner} />}
+{mode === 'link' && <a class={`obj box ${extra}`} href={box.pagePath} aria-label={label} set:html={inner} />}

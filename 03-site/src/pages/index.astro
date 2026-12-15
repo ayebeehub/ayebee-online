@@ -1,0 +1,236 @@
+---
+// Homepage: hero, four shelves, the side card, contact, footer. Same height however much gets built.
+import Base from '../layouts/Base.astro';
+import BoxSet from '../components/BoxSet.astro';
+import Spine from '../components/Spine.astro';
+import Device from '../components/Device.astro';
+import Cartridge from '../components/Cartridge.astro';
+import Tape from '../components/Tape.astro';
+import Bookend from '../components/Bookend.astro';
+import ContactForm from '../components/ContactForm.astro';
+import FormsScript from '../components/FormsScript.astro';
+import { ctx, CAP, LESSONS_HOME, lessonShelf, shelfOrder, defaultPick, cardData, episodes, itemBySlug } from '../lib/site.mjs';
+import { cardHtml } from '../lib/card.mjs';
+
+const lessons = lessonShelf();
+const lessonObjs = lessons.objects.slice(0, CAP);
+const tools = shelfOrder(ctx.items.filter(i => i.type === 'tool' && i.status !== 'retired'));
+const labs = shelfOrder(ctx.items.filter(i => i.type === 'experiment' && i.status !== 'retired'));
+const series = ctx.items.find(i => i.type === 'talk');
+const eps = episodes.slice(0, CAP);
+
+const pick = defaultPick();
+const pickItem = itemBySlug(pick);
+const openBox = pickItem?.box || null;
+
+// Card data for every item and episode, shipped once as JSON for the island.
+const data = { items: {}, eps: {} };
+for (const it of ctx.items) data.items[it.slug] = cardData(it);
+for (const ep of episodes) {
+  const d = (ep.description || '').replace(/\s+/g, ' ').trim();
+  data.eps[ep.slug] = {
+    slug: ep.slug, glyph: 'ayebee-talks', no: '', name: ep.title, type: 'Talk', status: 'Live', live: true,
+    desc: d ? (d.length > 180 ? d.slice(0, 177).replace(/\s+\S*$/, '') + '…' : d) : 'An episode of AyeBee Talks.',
+    why: null, color: '#3A3632', ink: '#F2EFE8', shot: ep.thumbnail,
+    open: `https://www.youtube.com/watch?v=${ep.id}`, openLabel: 'Watch it', notes: `/talks/${ep.slug}/`, external: true,
+  };
+}
+// Live counts only (AB, 24 Nov): nothing on the site counts things that are not finished.
+const isLive = i => i.status === 'live';
+const liveLessons = ctx.items.filter(i => i.type === 'lesson' && isLive(i)).length;
+const liveTools = tools.filter(isLive).length, liveLabs = labs.filter(isLive).length;
+const plural = (n, one, many) => `${n} live ${n === 1 ? one : many}`;
+const lessonsCount = ` · ${plural(liveLessons, 'lesson', 'lessons')}`;
+---
+<Base page={{ kind: 'home' }} ogImage="/og/default.png">
+  <section class="wrap hero">
+    <h1>Things I make, on one shelf.</h1>
+    <p>Lessons, tools and experiments, built in Bengaluru and hosted on a server I look after myself (mostly at night). Each one gets a number when it ships; the outlined ones are still on the workbench.</p>
+  </section>
+
+  <nav class="chips" aria-label="Shelves">
+    <a href="#shelf-lessons">Lessons</a><a href="#shelf-tools">Tools</a><a href="#shelf-experiments">Experiments</a><a href="#shelf-talks">Talks</a>
+  </nav>
+
+  <section class="wrap shelves" id="shelves" aria-label="The shelf">
+    <div class="shelf-col">
+
+      <section class="shelf" id="shelf-lessons" aria-labelledby="h-lessons">
+        <div class="shelf-head"><h2 id="h-lessons">Shelf 1 · Lessons<span class="count">{lessonsCount}</span></h2><a href={LESSONS_HOME}>See the whole shelf →</a></div>
+        <div class="row row-lessons">
+          {lessonObjs.map(o => o.kind === 'box'
+            ? <BoxSet box={o.box} cls={o.box.slug === openBox ? 'd-lift' : ''} />
+            : <Spine item={o.it} />)}
+          <Bookend href={LESSONS_HOME} text={`${liveLessons} live`} height={232} />
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+        {ctx.boxes.map(box => (
+          <div class={`subshelf${box.slug === openBox ? ' d-open' : ''}`} id={`sub-${box.slug}`} hidden={box.slug !== openBox} data-sub={box.slug}>
+            <div class="subshelf-head">
+              <p>Opened: {box.name} <span>{box.items.filter(isLive).length} live</span></p>
+              <div class="actions">
+                <a class="btn" href={box.pagePath}>The box set</a>
+                <button type="button" class="btn" data-close-box={box.slug}>Put the box back</button>
+              </div>
+            </div>
+            <div class="row">
+              {box.items.map(it => <Spine item={it} cls={it.slug === pick ? 'd-lift' : ''} />)}
+            </div>
+            <div class="plank plank-flush" aria-hidden="true"></div>
+          </div>
+        ))}
+      </section>
+
+      <section class="shelf" id="shelf-tools" aria-labelledby="h-tools">
+        <div class="shelf-head"><h2 id="h-tools">Shelf 2 · Tools</h2><a href="/tools/">See the whole shelf →</a></div>
+        <div class="row row-tools">
+          {tools.slice(0, CAP).map(it => <Device item={it} />)}
+          <Bookend href="/tools/" text={`${liveTools} live`} height={200} />
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+      </section>
+
+      <section class="shelf" id="shelf-experiments" aria-labelledby="h-labs">
+        <div class="shelf-head"><h2 id="h-labs">Shelf 3 · Experiments</h2><a href="/lab/">See the whole shelf →</a></div>
+        <div class="row row-labs">
+          {labs.slice(0, CAP).map(it => <Cartridge item={it} />)}
+          <Bookend href="/lab/" text={`${liveLabs} live`} height={176} />
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+      </section>
+
+      <section class="shelf" id="shelf-talks" aria-labelledby="h-talks">
+        <div class="shelf-head"><h2 id="h-talks">Shelf 4 · Talks<span class="count"> · AyeBee Talks on YouTube</span></h2><a href="/talks/">All episodes →</a></div>
+        <div class="row row-talks">
+          {eps.length ? eps.map(ep => <Tape ep={ep} series={series} />) : <Tape series={series} />}
+          <Bookend href="/talks/" text="All talks" height={164} />
+        </div>
+        <div class="plank" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <aside class="side-card" id="side-card" aria-label="Taken off the shelf" aria-live="polite">
+      {pickItem && <Fragment set:html={cardHtml(cardData(pickItem))} />}
+    </aside>
+  </section>
+
+  <section class="wrap" id="contact" style="padding-bottom:72px">
+    <div class="panel-paper contact">
+      <div>
+        <h2>Something to say about one of these?</h2>
+        <p>Feedback, a bug, or an idea for the next number. It comes straight to me, not to a ticketing system with a cheerful name.</p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="scrim" data-putback></div>
+    <div class="panel" id="sheet-panel"></div>
+  </div>
+
+  <script type="application/json" id="shelf-data" set:html={JSON.stringify({ ...data, pick, openBox }).replace(/</g, '\\u003c')}></script>
+  <FormsScript />
+  <script>
+    import { cardHtml, sheetHtml } from '../lib/card.mjs';
+    const D = JSON.parse(document.getElementById('shelf-data')!.textContent!);
+    const wide = window.matchMedia('(min-width: 1100px)');
+    const aside = document.getElementById('side-card')!;
+    const sheet = document.getElementById('sheet')!;
+    const panel = document.getElementById('sheet-panel')!;
+    let lastTrigger: HTMLElement | null = null;
+
+    const objs = (sel: string) => Array.from(document.querySelectorAll<HTMLElement>(sel));
+    function press(key: string | null) {
+      objs('[data-pick],[data-ep]').forEach(o => {
+        const k = o.dataset.pick || o.dataset.ep;
+        o.setAttribute('aria-pressed', String(!!key && k === key));
+      });
+    }
+    function openBox(slug: string | null) {
+      objs('[data-box]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.box === slug)));
+      objs('[data-sub]').forEach(s => { s.hidden = s.dataset.sub !== slug; });
+    }
+    function show(d: any, key: string, trigger: HTMLElement | null) {
+      press(key);
+      if (wide.matches) { aside.innerHTML = cardHtml(d); return; }
+      lastTrigger = trigger;
+      panel.innerHTML = sheetHtml(d);
+      panel.style.transform = '';
+      sheet.setAttribute('data-open', '');
+      document.documentElement.style.overflow = 'hidden';
+      (panel.querySelector('a,button:not(.grip)') as HTMLElement | null)?.focus({ preventScroll: true });
+    }
+    function closeSheet() {
+      if (!sheet.hasAttribute('data-open')) return;
+      sheet.removeAttribute('data-open');
+      document.documentElement.style.overflow = '';
+      press(null);
+      lastTrigger?.focus({ preventScroll: true });
+    }
+
+    // first paint: desktop shows the featured item with its box open; mobile starts with nothing selected
+    function init() {
+      objs('.d-lift').forEach(o => o.classList.remove('d-lift'));
+      objs('.d-open').forEach(o => o.classList.remove('d-open'));
+      if (wide.matches && D.pick) { openBox(D.openBox); press(D.pick); }
+      else { openBox(null); press(null); }
+    }
+    init();
+    wide.addEventListener('change', () => { closeSheet(); if (wide.matches && D.pick) { aside.innerHTML = cardHtml(D.items[D.pick]); } init(); });
+
+    document.addEventListener('click', e => {
+      const t = e.target as HTMLElement;
+      const box = t.closest<HTMLElement>('[data-box]');
+      if (box) {
+        const slug = box.dataset.box!;
+        const isOpen = box.getAttribute('aria-expanded') === 'true';
+        openBox(isOpen ? null : slug);
+        if (!isOpen) {
+          const sub = document.getElementById('sub-' + slug)!;
+          if (wide.matches) {
+            const first = sub.querySelector<HTMLElement>('[data-pick]');
+            if (first) show(D.items[first.dataset.pick!], first.dataset.pick!, first);
+          } else {
+            sub.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+          }
+        }
+        return;
+      }
+      const close = t.closest<HTMLElement>('[data-close-box]');
+      if (close) { openBox(null); document.querySelector<HTMLElement>(`[data-box="${close.dataset.closeBox}"]`)?.focus(); return; }
+      const ep = t.closest<HTMLElement>('[data-ep]');
+      if (ep && ep.dataset.ep) { show(D.eps[ep.dataset.ep], ep.dataset.ep, ep); return; }
+      const pick = t.closest<HTMLElement>('[data-pick]');
+      if (pick && pick.dataset.pick) { show(D.items[pick.dataset.pick], pick.dataset.pick, pick); return; }
+      if (t.closest('[data-putback]')) closeSheet();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+    // swipe down to put it back
+    let y0: number | null = null, dy = 0;
+    panel.addEventListener('touchstart', e => { if (panel.scrollTop <= 0) { y0 = e.touches[0].clientY; dy = 0; panel.style.transition = 'none'; } }, { passive: true });
+    panel.addEventListener('touchmove', e => {
+      if (y0 == null) return;
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      panel.style.transform = `translateY(${dy}px)`;
+    }, { passive: true });
+    panel.addEventListener('touchend', () => {
+      panel.style.transition = '';
+      if (y0 != null && dy > 90) closeSheet(); else panel.style.transform = '';
+      y0 = null;
+    });
+
+    // mobile chip row follows the shelf in view
+    const chips = objs('.chips a');
+    if (chips.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          chips.forEach(c => c.classList.toggle('on', c.getAttribute('href') === '#' + en.target.id));
+        });
+      }, { rootMargin: '-40% 0px -55% 0px' });
+      objs('.shelf').forEach(s => io.observe(s));
+    }
+  </script>
+</Base>

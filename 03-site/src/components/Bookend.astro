@@ -1,0 +1,6 @@
+---
+const { href, text, height = 200, external = false } = Astro.props;
+---
+<a class={`obj bookend${text.length > 13 ? ' long' : ''}`} href={href} style={`--h:${height}px`} {...(external ? { rel: 'noopener' } : {})}>
+  <span>Whole shelf</span><b>{text}</b><span aria-hidden="true">{external ? '↗' : '→'}</span>
+</a>

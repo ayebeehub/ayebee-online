@@ -1,0 +1,943 @@
+{
+  "version": 1,
+  "updated": "2026-12-15",
+  "site": {
+    "name": "AyeBee Online",
+    "url": "https://ayebee.online",
+    "tagline": "Things I make",
+    "orgId": "https://ayebee.online/#org",
+    "owner": {
+      "name": "Agnishwar Banerjee",
+      "alternateName": [
+        "AB",
+        "AyeBee"
+      ],
+      "jobTitle": "Sales & Marketing Professional",
+      "url": "https://agnishwarbanerjee.info",
+      "personId": "https://agnishwarbanerjee.info/#person",
+      "homeLocation": "Bengaluru, India"
+    },
+    "sameAs": [
+      "https://www.youtube.com/@ayebeetalks",
+      "https://linkedin.com/in/agnishwarbanerjee",
+      "https://x.com/AyeBee_me",
+      "https://substack.com/@ayebee4u",
+      "https://ayebee.me",
+      "https://agnishwarbanerjee.info"
+    ],
+    "blog": "https://ayebee.me",
+    "youtube": {
+      "handle": "@ayebeetalks",
+      "channelId": "UCLtuJtOTvRKPC43qdWt5ViQ",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLtuJtOTvRKPC43qdWt5ViQ",
+      "verified": true,
+      "_verified_note": "Channel ID confirmed by AB on 30 Oct 2026. The site build fetches this feed on the VPS and logs the channel title it finds."
+    },
+    "waitlist": {
+      "provider": "ghost",
+      "site": "https://ayebee.me",
+      "labelPattern": "waitlist-{slug}"
+    },
+    "subdomains": {
+      "lessons": {
+        "host": "lessons.ayebee.online",
+        "root": "home",
+        "note": "AyeBee Lessons home: index of every lesson"
+      },
+      "tools": {
+        "host": "tools.ayebee.online",
+        "root": "redirect",
+        "to": "https://ayebee.online/tools/"
+      },
+      "lab": {
+        "host": "lab.ayebee.online",
+        "root": "redirect",
+        "to": "https://ayebee.online/lab/"
+      }
+    },
+    "shelves": [
+      {
+        "id": "lessons",
+        "label": "Lessons",
+        "types": [
+          "lesson"
+        ],
+        "allLink": "https://lessons.ayebee.online/"
+      },
+      {
+        "id": "tools",
+        "label": "Tools",
+        "types": [
+          "tool"
+        ],
+        "allLink": "https://ayebee.online/tools/"
+      },
+      {
+        "id": "experiments",
+        "label": "Experiments",
+        "types": [
+          "experiment"
+        ],
+        "allLink": "https://ayebee.online/lab/"
+      },
+      {
+        "id": "talks",
+        "label": "Talks",
+        "types": [
+          "talk"
+        ],
+        "allLink": "https://www.youtube.com/@ayebeetalks"
+      }
+    ],
+    "homepageCapPerShelf": 8
+  },
+  "boxes": [
+    {
+      "slug": "hands-on-ai",
+      "name": "Hands-on AI",
+      "order": 1,
+      "color": "#1F4D3A",
+      "labelInk": "#F2EFE8",
+      "glyph": "art/glyphs/box-hands-on-ai.svg",
+      "cover": null,
+      "blurb": "Lessons on how AI works and how to run it yourself: what happens inside a model, the tools you need, agents, infra and more."
+    },
+    {
+      "slug": "personal-finance",
+      "name": "Personal finance",
+      "order": 2,
+      "color": "#D9A53A",
+      "labelInk": "#22201C",
+      "glyph": "art/glyphs/box-personal-finance.svg",
+      "cover": null,
+      "blurb": "Financial literacy and money basics, worked through with numbers rather than lectured at you."
+    },
+    {
+      "slug": "investing",
+      "name": "Investing",
+      "order": 3,
+      "color": "#6B4E8C",
+      "labelInk": "#FFFFFF",
+      "glyph": "art/glyphs/box-investing.svg",
+      "cover": null,
+      "blurb": "How investing works, before any money goes in rather than after."
+    },
+    {
+      "slug": "own-your-data",
+      "name": "Own your data",
+      "order": 4,
+      "color": "#2F5DA8",
+      "labelInk": "#FFFFFF",
+      "glyph": "art/glyphs/box-own-your-data.svg",
+      "cover": null,
+      "blurb": "Because your data should be YOURS, you should know what happens to it, and you should know how to keep it safe."
+    },
+    {
+      "slug": "inner-work",
+      "name": "Inner work",
+      "order": 5,
+      "color": "#2E6F6B",
+      "labelInk": "#F2EFE8",
+      "glyph": "art/glyphs/box-inner-work.svg",
+      "cover": null,
+      "blurb": "Lessons on the mind's side of things, starting with Neville Goddard: what he taught, and how to practise it without giving up judgment."
+    }
+  ],
+  "items": [
+    {
+      "no": 1,
+      "slug": "rentagpu",
+      "name": "Rent a GPU",
+      "type": "lesson",
+      "box": "hands-on-ai",
+      "status": "live",
+      "url": "https://lessons.ayebee.online/rentagpu/",
+      "legacyUrls": [
+        "https://rentagpu.ayebee.xyz/"
+      ],
+      "index": true,
+      "oneLiner": "Rent a GPU and run image and video AI, learned just by reading.",
+      "why": "Running AI on your own hardware is the progression to advanced AI use. Learn it here.",
+      "colors": [
+        "#B4532A",
+        "#FBF3EC"
+      ],
+      "art": {
+        "glyph": "art/glyphs/rentagpu.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-11-22",
+      "updated": "2026-11-22",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "imagen"
+      ],
+      "stack": [],
+      "facts": {
+        "stages": null,
+        "time": null,
+        "level": "Intermediate",
+        "costsYou": null
+      }
+    },
+    {
+      "no": 2,
+      "slug": "imagen",
+      "name": "ImaGen",
+      "type": "lesson",
+      "box": "hands-on-ai",
+      "status": "live",
+      "url": "https://lessons.ayebee.online/self-hosted-image-generation/",
+      "legacyUrls": [
+        "https://lessons.ayebee.xyz/image-generation/"
+      ],
+      "index": true,
+      "oneLiner": "Image generation with local models, in twelve interactive stages.",
+      "why": "Because reading about image models got me exactly as far as reading about swimming does. So I set up my own model and you can too.",
+      "colors": [
+        "#1F4D3A",
+        "#F2EFE8"
+      ],
+      "art": {
+        "glyph": "art/glyphs/imagen.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-11-22",
+      "updated": "2026-11-22",
+      "featured": true,
+      "waitlist": false,
+      "related": [
+        "rentagpu"
+      ],
+      "stack": [
+        "Interactive HTML",
+        "Self-hosted"
+      ],
+      "facts": {
+        "stages": 12,
+        "time": "PT30M",
+        "level": "Intermediate",
+        "costsYou": "Curiosity, and some time well spent",
+        "for": "Hobbyists about to rent their first GPU, and the AI-curious who would rather understand the machine than just press its buttons.",
+        "timeLabel": "25 to 30 min"
+      }
+    },
+    {
+      "no": 3,
+      "slug": "see1day",
+      "name": "See1Day",
+      "type": "experiment",
+      "box": null,
+      "status": "live",
+      "url": "https://lab.ayebee.online/see1day/",
+      "legacyUrls": [
+        "https://see1day.ayebee.xyz/"
+      ],
+      "index": true,
+      "oneLiner": "A small browser game.",
+      "why": "Because I wanted to know whether I could build a game, and the only honest way to find out was to build one.",
+      "colors": [
+        "#D9A53A",
+        "#22201C"
+      ],
+      "art": {
+        "glyph": "art/glyphs/see1day.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-11-22",
+      "updated": "2026-11-22",
+      "featured": false,
+      "waitlist": false,
+      "related": [],
+      "stack": []
+    },
+    {
+      "no": 4,
+      "slug": "blrnow",
+      "name": "BLR Now",
+      "type": "experiment",
+      "box": null,
+      "status": "live",
+      "url": "https://lab.ayebee.online/blrnow/",
+      "legacyUrls": [
+        "https://blrnow.ayebee.xyz/"
+      ],
+      "index": true,
+      "oneLiner": "Bengaluru right now: weather, AQI, traffic and the day's buzz on one screen.",
+      "why": "Because finding out what Bengaluru was up to each morning took five apps and most of my first chai.",
+      "colors": [
+        "#2F5DA8",
+        "#FFFFFF"
+      ],
+      "art": {
+        "glyph": "art/glyphs/blrnow.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-11-22",
+      "updated": "2026-11-22",
+      "featured": false,
+      "waitlist": false,
+      "related": [],
+      "stack": []
+    },
+    {
+      "no": 5,
+      "slug": "seemymoney",
+      "name": "SeeMyMoney",
+      "type": "tool",
+      "box": null,
+      "status": "live",
+      "url": "https://tools.ayebee.online/seemymoney/",
+      "legacyUrls": [
+        "https://seemymoney.ayebee.xyz/"
+      ],
+      "index": false,
+      "oneLiner": "A demo of my net-worth tracker, running on dummy data.",
+      "why": "Because people kept asking what my net-worth tracker looked like, and I was not about to show them my actual net worth.",
+      "colors": [
+        "#E7E2D8",
+        "#22201C"
+      ],
+      "art": {
+        "glyph": "art/glyphs/seemymoney.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-11-22",
+      "updated": "2026-11-22",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "budgetio"
+      ],
+      "stack": [],
+      "facts": {
+        "realOrDemo": "Demo, dummy data",
+        "needsAccount": null,
+        "price": null
+      }
+    },
+    {
+      "no": 6,
+      "slug": "abass",
+      "name": "ASS Screener",
+      "fullName": "AyeBee's ASS model screener",
+      "type": "tool",
+      "box": null,
+      "status": "live",
+      "url": "https://tools.ayebee.online/abass/",
+      "legacyUrls": [
+        "https://abass.ayebee.xyz/"
+      ],
+      "index": true,
+      "oneLiner": "Scores AI models on real tasks: quality, cost and latency.",
+      "why": "Because public benchmarks never make sense and I want to know how efficient models are at doing work.",
+      "colors": [
+        "#2B2D33",
+        "#F2F2F2"
+      ],
+      "art": {
+        "glyph": "art/glyphs/abass.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-11-22",
+      "updated": "2026-11-22",
+      "featured": true,
+      "waitlist": false,
+      "related": [
+        {
+          "title": "Why I Stopped Trusting AI Benchmarks (And Built My Own Scanner)",
+          "url": null
+        }
+      ],
+      "stack": [],
+      "facts": {
+        "realOrDemo": "Real",
+        "needsAccount": null,
+        "price": null
+      }
+    },
+    {
+      "no": 7,
+      "slug": "ai-transformers-explained",
+      "name": "Transformers, Explained",
+      "type": "lesson",
+      "box": "hands-on-ai",
+      "status": "live",
+      "url": "https://lessons.ayebee.online/ai-transformers-explained/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "How AI turns your words into numbers and back into a reply. No maths, no code.",
+      "why": null,
+      "colors": [
+        "#5E6B2A",
+        "#F4F1E6"
+      ],
+      "art": {
+        "glyph": "art/glyphs/ai-transformers-explained.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-11-22",
+      "updated": "2026-11-22",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "imagen",
+        "ai-agents-short-primer"
+      ],
+      "stack": [
+        "Interactive HTML",
+        "Works offline",
+        "Self-hosted"
+      ],
+      "facts": {
+        "stages": 9,
+        "time": "PT1H",
+        "timeLabel": "45 to 70 min",
+        "level": "Beginner",
+        "costsYou": "Nothing",
+        "for": "Anyone curious about how AI reads and writes, with no programming, maths or AI background."
+      },
+      "spineName": "Transformers"
+    },
+    {
+      "no": 8,
+      "slug": "cybersecurity-fundamentals",
+      "name": "Cybersecurity Fundamentals",
+      "type": "lesson",
+      "box": "own-your-data",
+      "status": "live",
+      "url": "https://lessons.ayebee.online/cybersecurity-fundamentals/",
+      "legacyUrls": [
+        "https://lessons.ayebee.online/isaaca-cybersecurity-fundamentals/"
+      ],
+      "index": true,
+      "oneLiner": "The core ideas of cybersecurity as an interactive course that runs offline.",
+      "why": null,
+      "colors": [
+        "#3A3632",
+        "#F2EFE8"
+      ],
+      "art": {
+        "glyph": "art/glyphs/cybersecurity-fundamentals.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-11-22",
+      "updated": "2026-11-22",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "personal-privacy"
+      ],
+      "stack": [
+        "Interactive HTML",
+        "Works offline",
+        "Self-hosted"
+      ],
+      "facts": {
+        "stages": null,
+        "time": null,
+        "level": null,
+        "costsYou": "Nothing"
+      },
+      "spineName": "Cybersecurity"
+    },
+    {
+      "no": 9,
+      "slug": "neville-goddard-summary",
+      "name": "Thinking Fourth-Dimensionally",
+      "fullName": "Neville Goddard: Thinking Fourth-Dimensionally",
+      "type": "lesson",
+      "box": "inner-work",
+      "status": "live",
+      "url": "https://lessons.ayebee.online/neville-goddard-summary/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "Neville Goddard's fourth-dimensional outlook in 25 minutes, with a practice to keep.",
+      "why": null,
+      "colors": [
+        "#9E3B4F",
+        "#FBF3EC"
+      ],
+      "art": {
+        "glyph": "art/glyphs/neville-goddard-summary.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-11-22",
+      "updated": "2026-11-22",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "neville-goddard-imagination-in-practice"
+      ],
+      "stack": [
+        "Interactive HTML",
+        "Works offline",
+        "Self-hosted"
+      ],
+      "facts": {
+        "stages": 7,
+        "time": "PT25M",
+        "timeLabel": "About 25 min",
+        "level": "Beginner",
+        "costsYou": "Nothing",
+        "for": "Newcomers to Neville Goddard. No background in Neville or physics needed."
+      },
+      "spineName": "Fourth-Dimensional"
+    },
+    {
+      "no": 10,
+      "slug": "neville-goddard-imagination-in-practice",
+      "name": "Imagination in Practice",
+      "fullName": "Neville Goddard: Imagination in Practice",
+      "type": "lesson",
+      "box": "inner-work",
+      "status": "live",
+      "url": "https://lessons.ayebee.online/neville-goddard-imagination-in-practice/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "A guided study of Neville Goddard's books and lectures, in 24 stages.",
+      "why": null,
+      "colors": [
+        "#6B4E8C",
+        "#FFFFFF"
+      ],
+      "art": {
+        "glyph": "art/glyphs/neville-goddard-imagination-in-practice.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-11-22",
+      "updated": "2026-11-22",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "neville-goddard-summary"
+      ],
+      "stack": [
+        "Interactive HTML",
+        "Works offline",
+        "Self-hosted"
+      ],
+      "facts": {
+        "stages": 24,
+        "time": "PT2H",
+        "timeLabel": "90 to 120 min",
+        "level": "Beginner",
+        "costsYou": "Nothing",
+        "for": "Newcomers curious about Neville Goddard, and readers who want a structured, critical study of his teaching."
+      }
+    },
+    {
+      "no": 11,
+      "slug": "browser-fingerprinting",
+      "name": "Browser Fingerprinting",
+      "type": "lesson",
+      "box": "own-your-data",
+      "status": "live",
+      "url": "https://lessons.ayebee.online/browser-fingerprinting/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "How websites recognise your browser without cookies, and what actually helps.",
+      "why": null,
+      "colors": [
+        "#12242F",
+        "#F1EFE8"
+      ],
+      "art": {
+        "glyph": "art/glyphs/browser-fingerprinting.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-11-26",
+      "updated": "2026-11-26",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "cybersecurity-fundamentals",
+        "personal-privacy"
+      ],
+      "stack": [
+        "Interactive HTML",
+        "Works offline",
+        "Self-hosted"
+      ],
+      "facts": {
+        "stages": 6,
+        "time": "PT15M",
+        "timeLabel": "15 to 20 min",
+        "level": "Beginner",
+        "costsYou": "Nothing",
+        "for": "Anyone who wants to understand what a website can learn about their browser, without a technical background."
+      },
+      "spineName": "Fingerprinting"
+    },
+    {
+      "no": null,
+      "slug": "personal-privacy",
+      "name": "Personal Privacy",
+      "type": "lesson",
+      "box": "own-your-data",
+      "status": "building",
+      "url": "https://lessons.ayebee.online/personal-privacy/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "Your data, your phone, your accounts. India-first.",
+      "why": null,
+      "expected": null,
+      "colors": null,
+      "art": {
+        "glyph": "art/glyphs/personal-privacy.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": null,
+      "updated": null,
+      "featured": false,
+      "waitlist": true,
+      "related": [
+        "personal-cloud"
+      ],
+      "stack": [],
+      "willCover": [
+        "Companion unit: personal security"
+      ]
+    },
+    {
+      "no": 12,
+      "slug": "personal-finance-explained",
+      "name": "Personal Finance",
+      "fullName": "Personal Finance: Build Your Money System",
+      "type": "lesson",
+      "box": "personal-finance",
+      "status": "live",
+      "url": "https://lessons.ayebee.online/personal-finance-explained/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "Plan, protect and invest: a money system you can run.",
+      "why": null,
+      "colors": [
+        "#BA2500",
+        "#F1F5FB"
+      ],
+      "art": {
+        "glyph": "art/glyphs/personal-finance-explained.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-12-02",
+      "updated": "2026-12-02",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "investing-basics",
+        "budgetio"
+      ],
+      "stack": [
+        "Interactive HTML",
+        "Works offline",
+        "Self-hosted"
+      ],
+      "facts": {
+        "stages": 20,
+        "time": "PT3H",
+        "timeLabel": "3 to 4 hours",
+        "level": "Beginner",
+        "costsYou": "Nothing",
+        "for": "Indian adults who want a working money system, built from their own numbers rather than theory."
+      },
+      "spineName": "Personal Finance",
+      "credit": "Built with ChatGPT"
+    },
+    {
+      "no": null,
+      "slug": "budgetio",
+      "name": "Budgetio",
+      "type": "tool",
+      "box": null,
+      "status": "building",
+      "url": "https://tools.ayebee.online/budgetio/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "Personal budget and finance tracking.",
+      "why": null,
+      "expected": null,
+      "colors": null,
+      "art": {
+        "glyph": "art/glyphs/budgetio.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": null,
+      "updated": null,
+      "featured": false,
+      "waitlist": true,
+      "related": [
+        "personal-finance",
+        "seemymoney"
+      ],
+      "stack": []
+    },
+    {
+      "no": null,
+      "slug": "investing-basics",
+      "name": "Investing Basics",
+      "type": "lesson",
+      "box": "investing",
+      "status": "building",
+      "url": "https://lessons.ayebee.online/investing-basics/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "How investing works, before you put money in.",
+      "why": null,
+      "expected": null,
+      "colors": null,
+      "art": {
+        "glyph": "art/glyphs/investing-basics.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": null,
+      "updated": null,
+      "featured": false,
+      "waitlist": true,
+      "related": [
+        "personal-finance"
+      ],
+      "stack": []
+    },
+    {
+      "no": null,
+      "slug": "personal-cloud",
+      "name": "Personal Cloud",
+      "type": "lesson",
+      "box": "own-your-data",
+      "status": "building",
+      "url": "https://lessons.ayebee.online/personal-cloud/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "Set up a cloud you own.",
+      "why": null,
+      "expected": null,
+      "colors": null,
+      "art": {
+        "glyph": "art/glyphs/personal-cloud.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": null,
+      "updated": null,
+      "featured": false,
+      "waitlist": true,
+      "related": [
+        "personal-privacy"
+      ],
+      "stack": []
+    },
+    {
+      "no": 15,
+      "slug": "ai-agents-short-primer",
+      "name": "AI Agents Primer",
+      "fullName": "AI Agents Primer",
+      "type": "lesson",
+      "box": "hands-on-ai",
+      "status": "live",
+      "url": "https://lessons.ayebee.online/ai-agents-short-primer/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "What an agent is, how it runs, and why reliability is the hard part.",
+      "why": null,
+      "colors": [
+        "#1D3B4A",
+        "#EAF2F4"
+      ],
+      "art": {
+        "glyph": "art/glyphs/ai-agents-short-primer.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-12-15",
+      "updated": "2026-12-15",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "ai-transformers-explained",
+        "imagen",
+        "advanced-agentic"
+      ],
+      "stack": [
+        "Interactive HTML",
+        "Works offline",
+        "Self-hosted"
+      ],
+      "facts": {
+        "stages": 11,
+        "time": "PT2H",
+        "timeLabel": "2 to 3 hours",
+        "level": "Beginner",
+        "costsYou": "Nothing",
+        "for": "Anyone who has used a chat assistant and wants to understand what an AI agent is and what makes one dependable."
+      },
+      "spineName": "AI Agents Primer"
+    },
+    {
+      "no": 16,
+      "slug": "advanced-agentic",
+      "name": "Advanced Agentic",
+      "type": "lesson",
+      "box": "hands-on-ai",
+      "status": "building",
+      "url": "https://lessons.ayebee.online/advanced-agentic/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "Beyond the primer: autonomy, orchestration and operating agents.",
+      "why": null,
+      "expected": null,
+      "colors": null,
+      "art": {
+        "glyph": "art/glyphs/advanced-agentic.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": null,
+      "updated": "2026-12-15",
+      "featured": false,
+      "waitlist": true,
+      "related": [
+        "ai-agents-short-primer",
+        "imagen"
+      ],
+      "stack": [],
+      "willCover": [
+        "Multi-agent orchestration",
+        "Long-running autonomy",
+        "Evaluating and operating agents"
+      ]
+    },
+    {
+      "no": null,
+      "slug": "ayebee-talks",
+      "name": "AyeBee Talks",
+      "type": "talk",
+      "box": null,
+      "status": "live",
+      "url": "https://www.youtube.com/@ayebeetalks",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "Talks and short clips, on YouTube.",
+      "why": null,
+      "colors": [
+        "#3A3632",
+        "#F2EFE8"
+      ],
+      "art": {
+        "glyph": "art/glyphs/ayebee-talks.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": null,
+      "updated": null,
+      "featured": false,
+      "waitlist": false,
+      "related": [],
+      "stack": [],
+      "episodes": "from-feed"
+    },
+    {
+      "no": 13,
+      "slug": "daru",
+      "name": "AyeBee DARU",
+      "fullName": "AyeBee DARU — Dynamic AI Reviewing Utility",
+      "type": "tool",
+      "box": null,
+      "status": "live",
+      "url": "https://daru.ayebee.online/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "Reviews AI models on real intelligence, cost per task and speed — then lets you duel them.",
+      "why": "Because a leaderboard tells you who is smartest, not which model is worth the money for the job in front of you.",
+      "colors": [
+        "#0B3A3A",
+        "#E8FBF7"
+      ],
+      "art": {
+        "glyph": "art/glyphs/daru.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-12-10",
+      "updated": "2026-12-10",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "abass"
+      ],
+      "stack": [],
+      "credit": "Built by Gemini Hydrogen",
+      "facts": {
+        "does": "Model scorecard: 3D arena, VS duel, cost lab and glossary",
+        "realOrDemo": "Real, Artificial Analysis public data, refreshed every 15 days",
+        "needsAccount": false,
+        "price": "Free"
+      }
+    },
+    {
+      "no": 14,
+      "slug": "afterhello",
+      "name": "After the Hello",
+      "type": "experiment",
+      "box": null,
+      "status": "live",
+      "url": "https://afterhello.ayebee.xyz/",
+      "legacyUrls": [],
+      "index": true,
+      "oneLiner": "A personal compatibility checker of basic congeniality through 5 quick fire questions",
+      "why": "Because the interesting part of meeting someone starts after the first hello.",
+      "colors": [
+        "#5F253B",
+        "#F4EDE6"
+      ],
+      "art": {
+        "glyph": "art/glyphs/afterhello.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-10-27",
+      "updated": "2026-12-15",
+      "featured": false,
+      "waitlist": false,
+      "related": [],
+      "stack": []
+    }
+  ]
+}

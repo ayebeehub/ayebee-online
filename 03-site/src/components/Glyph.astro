@@ -1,0 +1,5 @@
+---
+import { glyphSvg } from '../lib/glyphs.mjs';
+const { name, size = 24 } = Astro.props;
+---
+<Fragment set:html={glyphSvg(name, size)} />

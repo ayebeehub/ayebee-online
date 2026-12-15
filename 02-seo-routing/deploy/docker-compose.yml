@@ -1,0 +1,115 @@
+# /docker/static-ayebeeonline/docker-compose.yml
+# One nginx container serves all four hosts:
+#   ayebee.online (+www)     the Astro build
+#   lessons.ayebee.online    the AyeBee Lessons home at / and every lesson as a folder of /docker/ayebee-lessons/
+#   tools.ayebee.online      robots.txt + sitemap.xml + root 301 to ayebee.online/tools/
+#   lab.ayebee.online        robots.txt + sitemap.xml + root 301 to ayebee.online/lab/
+# plus a tiny Node container for ayebee.online/api/ (contact form, waitlist).
+#
+# Traefik on this VPS runs network_mode: host, so there is deliberately NO networks block.
+# Compose creates static-ayebeeonline_default and Traefik routes it by label.
+#
+# Priorities are explicit. Traefik's default priority is rule length, and a catch-all
+# Host() rule must never outrank an app's Host() && PathPrefix() rule, so:
+#   app path routers (traefik/apps/*.labels.yml)  priority 100
+#   lessons.ayebee.online (whole host)             priority 50: outranks the pre-kit lessons container, whose
+#                                                  Host() rule has the default priority (rule length, about 29)
+#   tools./lab. catch-alls below                   priority 10
+#   legacy ayebee.xyz redirects                    priority 10000
+
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: static-ayebeeonline
+    restart: unless-stopped
+    volumes:
+      - ./sites:/srv/sites:ro
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./apex-redirects.conf:/etc/nginx/snippets/apex-redirects.conf:ro
+      - ./security-headers.conf:/etc/nginx/snippets/security-headers.conf:ro
+      - ./lessons-redirects.conf:/etc/nginx/snippets/lessons-redirects.conf:ro
+      # every lesson lives here as a plain folder: /docker/ayebee-lessons/<folder>/index.html
+      # (outside this directory on purpose, so the site's rsync --delete can never touch a lesson)
+      - /docker/ayebee-lessons:/srv/lessons:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- --header='Host: ayebee.online' http://127.0.0.1/robots.txt >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.abo-static.loadbalancer.server.port=80"
+
+      # apex + www (nginx 301s www to apex)
+      - "traefik.http.routers.abo-apex.rule=Host(`ayebee.online`) || Host(`www.ayebee.online`)"
+      - "traefik.http.routers.abo-apex.priority=${AYEBEE_APEX_PRIORITY:-1}"
+      - "traefik.http.routers.abo-apex.entrypoints=websecure"
+      - "traefik.http.routers.abo-apex.tls=true"
+      - "traefik.http.routers.abo-apex.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.abo-apex.service=abo-static"
+
+      # lessons host: the Lessons home and every lesson (priority 50, see the header)
+      - "traefik.http.routers.abo-lessons.rule=Host(`lessons.ayebee.online`)"
+      - "traefik.http.routers.abo-lessons.priority=${AYEBEE_LESSONS_PRIORITY:-1}"
+      - "traefik.http.routers.abo-lessons.entrypoints=websecure"
+      - "traefik.http.routers.abo-lessons.tls=true"
+      - "traefik.http.routers.abo-lessons.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.abo-lessons.service=abo-static"
+
+      # tools./lab. catch-alls: whatever no app router claims lands here
+      - "traefik.http.routers.abo-tools.rule=Host(`tools.ayebee.online`)"
+      - "traefik.http.routers.abo-tools.priority=${AYEBEE_TOOLS_PRIORITY:-1}"
+      - "traefik.http.routers.abo-tools.entrypoints=websecure"
+      - "traefik.http.routers.abo-tools.tls=true"
+      - "traefik.http.routers.abo-tools.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.abo-tools.service=abo-static"
+
+      - "traefik.http.routers.abo-lab.rule=Host(`lab.ayebee.online`)"
+      - "traefik.http.routers.abo-lab.priority=${AYEBEE_LAB_PRIORITY:-1}"
+      - "traefik.http.routers.abo-lab.entrypoints=websecure"
+      - "traefik.http.routers.abo-lab.tls=true"
+      - "traefik.http.routers.abo-lab.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.abo-lab.service=abo-static"
+
+      # Only if Traefik has NO file provider: paste the lines from out/traefik/redirect-labels.txt here.
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Contact form + waitlist endpoint (03-site/api/server.mjs). No build step, no dependencies:
+  # the stock Node image runs the one file. Secrets live in ./api/.env (see api/.env.example).
+  api:
+    profiles: ["api"]
+    image: node:22-alpine
+    container_name: ayebeeonline-api
+    restart: unless-stopped
+    working_dir: /app
+    command: ["node", "server.mjs"]
+    user: "node"
+    read_only: true
+    env_file: ./api/.env
+    volumes:
+      - ./api/server.mjs:/app/server.mjs:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/api/health | grep -qx ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.abo-api.rule=Host(`ayebee.online`) && PathPrefix(`/api/`)"
+      - "traefik.http.routers.abo-api.priority=100"
+      - "traefik.http.routers.abo-api.entrypoints=websecure"
+      - "traefik.http.routers.abo-api.tls=true"
+      - "traefik.http.routers.abo-api.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.abo-api.service=abo-api"
+      - "traefik.http.services.abo-api.loadbalancer.server.port=8080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

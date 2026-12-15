@@ -1,0 +1,6 @@
+---
+// The AyeBee.online logo (logo kit v1.0). variant: primary | stacked | monogram; tone: fullcolour-light | fullcolour-dark | ...
+import { logoSvg } from '../lib/mark.mjs';
+const { variant = 'primary', tone = 'fullcolour-light', width = 172, title = null, cls = '' } = Astro.props;
+---
+<Fragment set:html={logoSvg({ variant, tone, width, title, cls })} />

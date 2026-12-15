@@ -1,0 +1,27 @@
+---
+// Drop into the Astro layout's <head>. Every page passes one `page` descriptor, e.g.
+//   <SeoHead page={{ kind: 'make', slug: 'imagen' }} />
+//   <SeoHead page={{ kind: 'shelf', shelf: 'tools' }} />
+//   <SeoHead page={{ kind: 'episode', episode }} episodes={episodes} />
+// Copy lib/ and config.json into the Astro project (e.g. src/seo/) and point the import there.
+import { load } from '../seo/lib/registry.mjs';
+import { graphFor, metaFor } from '../seo/lib/jsonld.mjs';
+
+const { page, episodes = [] } = Astro.props;
+const ctx = load();
+const meta = metaFor(ctx, page);
+const json = JSON.stringify(graphFor(ctx, page, { episodes })).replace(/</g, '\\u003c');
+const ogImage = meta.image ?? ctx.cfg.assets.logo;
+---
+<title>{meta.title}</title>
+{meta.description && <meta name="description" content={meta.description} />}
+<link rel="canonical" href={meta.canonical} />
+<meta name="robots" content={meta.robots} />
+<meta property="og:site_name" content="AyeBee Online" />
+<meta property="og:title" content={meta.title} />
+{meta.description && <meta property="og:description" content={meta.description} />}
+<meta property="og:url" content={meta.canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json" set:html={json} />

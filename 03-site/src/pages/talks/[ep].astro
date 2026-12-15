@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { episodes, fmtDate } from '../../lib/site.mjs';
+export function getStaticPaths() { return episodes.map(ep => ({ params: { ep: ep.slug }, props: { ep } })); }
+const { ep } = Astro.props;
+const desc = (ep.description || '').trim();
+const short = desc.replace(/\s+/g, ' ').slice(0, 155).replace(/\s+\S*$/, '') || `An episode of AyeBee Talks: ${ep.title}.`;
+---
+<Base page={{ kind: 'episode', episode: ep }} nav="talks" description={short} canonical={`https://ayebee.online/talks/${ep.slug}/`} ogImage={ep.thumbnail.replace('hqdefault', 'maxresdefault')}>
+  <div class="wrap inner">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/">The shelf</a><span aria-hidden="true">/</span><a href="/talks/">Talks</a><span aria-hidden="true">/</span><span aria-current="page">Episode</span></nav>
+    <h1 class="page-h1" style="font-size:clamp(36px,5vw,64px)">{ep.title}</h1>
+    {ep.published && <p class="meta" style="margin:14px 0 28px">AyeBee Talks · {fmtDate(ep.published)}</p>}
+    <div class="yt" data-yt={ep.id}>
+      <img src={ep.thumbnail} alt="" referrerpolicy="no-referrer" />
+      <button type="button" aria-label={`Play: ${ep.title}`}><span><svg width="30" height="30" viewBox="0 0 24 24" fill="#FBFAF7" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+    </div>
+    <p style="margin:20px 0 40px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-solid" href={`https://www.youtube.com/watch?v=${ep.id}`} target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+      <a class="btn" href="/talks/">All episodes</a>
+    </p>
+    {desc && <><h2 class="section-label">Notes</h2><div class="desc-text">{desc}</div></>}
+  </div>
+  <script>
+    // The YouTube player loads only on click (no third-party request until then).
+    document.querySelectorAll<HTMLElement>('[data-yt]').forEach(el => {
+      el.querySelector('button')?.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1&rel=0`;
+        f.title = 'YouTube video player';
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        el.replaceChildren(f);
+      });
+    });
+  </script>
+</Base>

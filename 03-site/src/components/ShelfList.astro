@@ -1,0 +1,18 @@
+---
+// The full, crawlable list for a shelf page: one card per thing with its two links.
+import { noLabel, TYPE_LABEL, STATUS_LABEL, pageHref, live } from '../lib/site.mjs';
+const { items } = Astro.props;
+---
+<ul class="list-grid">
+  {items.map(it => (
+    <li>
+      <span class="meta">{[it.no != null ? noLabel(it.no) : (live(it) ? null : 'Soon'), TYPE_LABEL[it.type], STATUS_LABEL[it.status]].filter(Boolean).join(' · ')}</span>
+      <h3><a href={pageHref(it)}>{it.name}</a></h3>
+      <p>{it.oneLiner}</p>
+      <div class="acts">
+        {live(it) && <a class="btn btn-solid" href={it.currentUrl} target="_blank" rel="noopener noreferrer">{it.type === 'experiment' ? 'Play it' : 'Open it'} ↗</a>}
+        <a class="btn" href={pageHref(it)}>{live(it) ? 'The notes' : 'Tell me when it ships'}</a>
+      </div>
+    </li>
+  ))}
+</ul>

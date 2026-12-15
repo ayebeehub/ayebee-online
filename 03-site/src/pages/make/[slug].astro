@@ -1,0 +1,258 @@
+---
+// /make/<slug>/: the permanent page about each thing. Variants by type and status, per the brief.
+import Base from '../../layouts/Base.astro';
+import Spine from '../../components/Spine.astro';
+import Device from '../../components/Device.astro';
+import Cartridge from '../../components/Cartridge.astro';
+import BoxSet from '../../components/BoxSet.astro';
+import Shot from '../../components/Shot.astro';
+import WaitlistForm from '../../components/WaitlistForm.astro';
+import FormsScript from '../../components/FormsScript.astro';
+import { glyphSvg } from '../../lib/glyphs.mjs';
+import {
+  ctx, noLabel, TYPE_LABEL, STATUS_LABEL, SHELF_PATH, SHELF_LABEL, notesFor, mdToHtml, mdInline, isList, listItems,
+  logFor, fmtDate, fmtMonth, live, hasPage, boxBySlug, itemBySlug, pageHref, mix,
+} from '../../lib/site.mjs';
+
+export function getStaticPaths() {
+  return ctx.items.filter(hasPage).map(it => ({ params: { slug: it.slug } }));
+}
+
+const it = itemBySlug(Astro.params.slug);
+const N = notesFor(it.slug);
+const isLive = live(it);
+const building = it.status === 'building';
+const retired = it.status === 'retired';
+const box = it.box ? boxBySlug(it.box) : null;
+const num = it.no == null ? (building ? 'Soon' : '') : noLabel(it.no);
+const shelfHref = SHELF_PATH[it.shelf];
+const host = isLive ? new URL(it.currentUrl).host : null;
+const longName = it.name.split(/\s+/).some(w => w.length > 12);
+const openWord = it.type === 'experiment' ? 'Play it' : it.name.length > 18 ? (it.type === 'lesson' ? 'Open the lesson' : 'Open it') : `Open ${it.name}`;
+const f = it.facts || {};
+const entries = logFor(it.slug);
+
+// "What you get" tiles, only the ones with a real value
+const isoDur = s => { const m = /^PT(?:(\d+)H)?(?:(\d+)M)?$/.exec(s || ''); if (!m) return s; return [m[1] && `${m[1]} h`, m[2] && `${m[2]} min`].filter(Boolean).join(' '); };
+const yesNo = v => v === true ? 'Yes' : v === false ? 'No' : v;
+const tiles = (it.type === 'lesson' ? [
+  ['Stages', f.stages, true], ['Time', f.timeLabel || isoDur(f.time)], ['Level', f.level], ['Costs you', f.costsYou],
+] : it.type === 'tool' ? [
+  ['What it does', f.does], ['Real or demo', f.realOrDemo], ['Needs an account?', yesNo(f.needsAccount)], ['Price', f.price],
+] : []).filter(([, v]) => v != null && v !== '');
+const forLine = N['for'] || f.for || null;
+
+// lifted shelf: the item with its box-set siblings (lessons), or alone with its shelf neighbours
+const shelfMates = box ? box.items : ctx.ordered.filter(i => i.type === it.type && i.status !== 'retired').slice(0, 3);
+const mates = shelfMates.some(m => m.slug === it.slug) ? shelfMates : [it];
+
+const crumbs = [{ name: 'The shelf', url: '/' }, { name: SHELF_LABEL[it.shelf], url: shelfHref }];
+if (box) crumbs.push({ name: box.name, url: box.pagePath });
+
+const whatHead = building ? 'What it will be' : 'What it is';
+const what = N[building ? 'what it will be' : 'what it is'] || N['what it is'] || null;
+const whyLong = N["why i'm building it"] || N['why i built it'] || null;
+const learned = N['what i learned building it'] || null;
+const cover = N['what it covers'] || N['what it will cover'] || (it.willCover?.length > 1 ? it.willCover.map(x => `- ${x}`).join('\n') : null);
+const caption = N['caption'] || null;
+const related = (it.related || []).map(r => typeof r === 'string' ? itemBySlug(r) : r).filter(Boolean);
+const relatedThings = related.filter(r => r.slug && hasPage(r));
+const relatedPosts = related.filter(r => !r.slug && r.url);
+const meanwhile = building ? [...relatedThings.filter(live), ...ctx.ordered.filter(i => live(i) && i.type !== 'talk')].filter((v, i, a) => a.findIndex(x => x.slug === v.slug) === i).slice(0, 2) : [];
+const defaultCloser = building ? 'Not ready yet. The rest of the shelf is.'
+  : it.type === 'experiment' ? 'It is small. It is also on the shelf.'
+  : it.type === 'tool' ? `${it.name} is one click away.` : 'The lesson is one click away.';
+const closer = N['closer'] || defaultCloser;
+const og = `/og/${it.slug}.png`;
+const date = it.updated ? `Updated ${fmtDate(it.updated)}` : it.launched ? `Shipped ${fmtDate(it.launched)}` : null;
+const expected = building ? (it.expected ? `Still on the workbench, expected around ${fmtMonth(it.expected)}.` : 'Still on the workbench.') : null;
+---
+<Base page={{ kind: 'make', slug: it.slug }} ogImage={og} nav={it.shelf} bodyClass={isLive ? 'has-sticky' : ''}>
+  <div class="wrap inner">
+    <nav aria-label="Breadcrumb" class="crumbs">
+      {crumbs.map(c => <><a href={c.url}>{c.name}</a><span aria-hidden="true">/</span></>)}
+      <span aria-current="page">{num || it.name}</span>
+    </nav>
+
+    <section class="slug-top">
+      <div class="lift-wrap">
+        <p class="section-label">{box ? `Box set · ${box.name} · ${box.items.filter(i => i.status === 'live').length} live` : `${SHELF_LABEL[it.shelf]} shelf`}</p>
+        <div class="lift-shelf">
+          <div class="row">
+            {mates.map(m => {
+              const hero = m.slug === it.slug;
+              if (m.type === 'lesson') return <Spine item={m} mode={hero ? 'static' : 'link'} hero={hero} />;
+              if (m.type === 'tool') return <Device item={m} mode={hero ? 'static' : 'link'} hero={hero} />;
+              return <Cartridge item={m} mode={hero ? 'static' : 'link'} hero={hero} />;
+            })}
+          </div>
+          <div class="plank" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="card slug-card">
+        {isLive && it.colors ? <div class="strip" style={`background:${it.colors[0]}`}></div> : <div class="strip dashed"></div>}
+        <div class="body">
+          <p class="eyebrow">{building ? 'Still on the workbench' : retired ? 'In storage' : 'Taken off the shelf'}</p>
+          <div class="row2"><span>{num || ' '}</span><span>{TYPE_LABEL[it.type]} · {STATUS_LABEL[it.status]}</span></div>
+          <h1 class={longName ? 'long' : undefined}>{it.name}</h1>
+          {it.fullName && it.fullName !== it.name && <p class="meta" style="margin:-6px 0 0">{it.fullName}</p>}
+          <p class="desc">{it.oneLiner}</p>
+          <div class="shot art"><img src={it.art?.card ? (it.art.card.startsWith('http') ? it.art.card : '/' + it.art.card.replace(/^\//, '')) : `/art/cards/${it.slug}.svg`} alt={`${it.name}, illustration`} decoding="async" /></div>
+          {date && <p class="url-under">{date}</p>}
+          {building && <p style="margin:0;font-size:16px;color:var(--ink-soft)">{expected}</p>}
+          {building && <WaitlistForm item={it} />}
+          {!building && it.reachable && (
+            <>
+              <div class="acts top-open">
+                <a class="btn btn-solid btn-lg" href={it.currentUrl} target="_blank" rel="noopener noreferrer">{openWord} ↗</a>
+                <a class="btn btn-lg" href="/">Back to the shelf</a>
+              </div>
+              <p class="url-under">{it.currentUrl.slice(8)}</p>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <div class="slug-body">
+      <article class="slug-main">
+        {what && (
+          <section>
+            <h2 class="section-label">{whatHead}</h2>
+            <div class="what prose" set:html={mdToHtml(what)} />
+          </section>
+        )}
+
+        {(tiles.length > 0 || forLine) && !building && (
+          <section>
+            <h2 class="section-label">What you get</h2>
+            {tiles.length > 0 && (
+              <dl class="tiles">
+                {tiles.map(([k, v, big]) => <div><dt>{k}</dt><dd class={big ? 'big' : ''}>{v}</dd></div>)}
+              </dl>
+            )}
+            {forLine && <p class="for"><strong>For:</strong> <Fragment set:html={mdInline(forLine)} /></p>}
+          </section>
+        )}
+
+        {!building && it.art?.shot && (
+          <figure class="frame" style="margin:0">
+            <Shot item={it} />
+            <figcaption>{caption || (it.art?.shot ? `${it.name}, as it runs today.` : `${it.name}. Screenshot to come; the glyph is standing in.`)}</figcaption>
+          </figure>
+        )}
+
+        {cover && (
+          <section>
+            <h2 class="section-label">{building ? 'What it will cover' : 'What it covers'}</h2>
+            <div class="prose" set:html={mdToHtml(cover)} />
+          </section>
+        )}
+
+        {(whyLong || it.why) && (
+          <section>
+            <h2 class="section-label">{building ? "Why I'm building it" : 'Why I built it'}</h2>
+            <div class="prose" set:html={mdToHtml(whyLong || it.why)} />
+          </section>
+        )}
+
+        {learned && (
+          <section>
+            <h2 class="section-label">What I learned building it</h2>
+            <div class="prose" set:html={isList(learned) ? `<ul>${listItems(learned).map(l => `<li>${l}</li>`).join('')}</ul>` : mdToHtml(learned)} />
+          </section>
+        )}
+
+        {entries.length > 0 && (
+          <section>
+            <h2 class="section-label">Log</h2>
+            <ul class="loglist">{entries.map(e => <li><time datetime={e.date}>{fmtDate(e.date)}</time><span>{e.text}</span></li>)}</ul>
+          </section>
+        )}
+      </article>
+
+      <aside class="slug-side" aria-label="On the same shelf">
+        {it.stack?.length > 0 && (
+          <div class="side-box">
+            <h2 class="eyebrow" style="margin-bottom:14px">Built with</h2>
+            <ul class="chipset">{it.stack.map(s => <li>{s}</li>)}</ul>
+          </div>
+        )}
+        {box && (
+          <div class="side-box" style="box-shadow:var(--card)">
+            <h2 class="eyebrow" style="margin-bottom:16px">From the same box set</h2>
+            <div class="sibs">
+              <BoxSet box={box} mode="link" />
+              <ul>
+                {box.items.map(s => (
+                  <li>
+                    {s.slug === it.slug ? s.name : <a href={pageHref(s)} style={live(s) ? 'text-decoration:none' : 'text-decoration:none;color:var(--ink-quiet)'}>{s.name}</a>}
+                    <small>{[s.no != null ? noLabel(s.no) : null, s.slug === it.slug ? 'You are here' : STATUS_LABEL[s.status]].filter(Boolean).join(' · ')}</small>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+        {!box && relatedThings.length > 0 && (
+          <div class="side-box">
+            <h2 class="eyebrow" style="margin-bottom:12px">Related on the shelf</h2>
+            {relatedThings.map(r => (
+              <a class="mini-link" href={pageHref(r)}>
+                <span class="sw" style={live(r) && r.colors ? `background:${r.colors[0]};color:${r.colors[1]}` : 'border:2px dashed var(--dash);color:var(--ink-quiet);box-shadow:none'} set:html={glyphSvg(r.slug, 16)} />
+                <span><b>{r.name}</b><span class="tiny">{[r.no != null ? noLabel(r.no) : null, TYPE_LABEL[r.type], STATUS_LABEL[r.status]].filter(Boolean).join(' · ')}</span></span>
+              </a>
+            ))}
+          </div>
+        )}
+        {meanwhile.length > 0 && (
+          <div class="side-box">
+            <h2 class="eyebrow" style="margin-bottom:12px">Meanwhile, live on the shelf</h2>
+            {meanwhile.map(r => (
+              <a class="mini-link" href={pageHref(r)}>
+                <span class="sw" style={`background:${r.colors[0]};color:${r.colors[1]}`} set:html={glyphSvg(r.slug, 16)} />
+                <span><b>{r.name}</b><span class="tiny">{[r.no != null ? noLabel(r.no) : null, TYPE_LABEL[r.type], 'Live'].filter(Boolean).join(' · ')}</span></span>
+              </a>
+            ))}
+          </div>
+        )}
+        {relatedPosts.length > 0 && (
+          <div class="side-box">
+            <h2 class="eyebrow" style="margin-bottom:6px">From ayebee.me</h2>
+            {relatedPosts.map(p => <a class="mini-link" style="font-size:16px;font-weight:600" href={p.url}>{p.title} ↗</a>)}
+          </div>
+        )}
+      </aside>
+    </div>
+
+    <section class="panel-paper closer">
+      <h2>{closer}</h2>
+      <div class="acts">
+        {isLive && <a class="btn btn-solid btn-lg" href={it.currentUrl} target="_blank" rel="noopener noreferrer">{openWord} ↗</a>}
+        {building && <a class="btn btn-solid btn-lg" href="#waitlist">Tell me when it ships</a>}
+        <a class="btn btn-lg" href="/">Back to the shelf</a>
+      </div>
+    </section>
+  </div>
+
+  {isLive && (
+    <div class="sticky-open">
+      <a class="btn btn-solid" href={it.currentUrl} target="_blank" rel="noopener noreferrer">{openWord} ↗</a>
+      <button type="button" class="btn share" aria-label="Share" data-share={it.pageUrl} data-title={it.name}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+      </button>
+    </div>
+  )}
+  <FormsScript />
+  <script>
+    document.querySelector<HTMLButtonElement>('[data-share]')?.addEventListener('click', async e => {
+      const b = e.currentTarget as HTMLButtonElement;
+      const url = b.dataset.share!, title = b.dataset.title!;
+      try {
+        if (navigator.share) await navigator.share({ title, url });
+        else { await navigator.clipboard.writeText(url); b.setAttribute('aria-label', 'Link copied'); }
+      } catch { /* dismissed */ }
+    });
+  </script>
+</Base>

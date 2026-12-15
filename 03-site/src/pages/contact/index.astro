@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import FormsScript from '../../components/FormsScript.astro';
+---
+<Base page={{ kind: 'contact' }} nav="contact" description="Feedback, a bug, or an idea for the next thing on the shelf. The form comes straight to me.">
+  <div class="wrap inner">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/">The shelf</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+    <div class="panel-paper contact" style="margin-top:8px">
+      <div>
+        <h1 class="page-h1" style="font-size:clamp(40px,5vw,64px)">Something to say about one of these?</h1>
+        <p>Feedback, a bug, or an idea for the next number. It comes straight to me, not to a ticketing system with a cheerful name.</p>
+      </div>
+      <ContactForm />
+    </div>
+  </div>
+  <FormsScript />
+</Base>

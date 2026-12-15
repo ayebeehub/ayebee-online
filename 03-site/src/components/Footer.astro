@@ -1,0 +1,43 @@
+---
+import Logo from './Logo.astro';
+import { LESSONS_HOME, site } from '../lib/site.mjs';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div class="about">
+      <span class="fbrand"><Logo tone="fullcolour-dark" width={200} title="AyeBee Online" /></span>
+      <p>AyeBee Online is where I put the things I make: lessons, tools, experiments and talks, built in Bengaluru and hosted on my own server.</p>
+    </div>
+    <div class="col">
+      <h2>The shelf</h2>
+      <ul>
+        <li><a href={LESSONS_HOME}>AyeBee Lessons</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/lab/">Experiments</a></li>
+        <li><a href="/talks/">Talks</a></li>
+        <li><a href="/log/">Ship log</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+    </div>
+    <div class="col wide">
+      <h2>Elsewhere</h2>
+      <ul>
+        <li><a href={site.owner.url}>agnishwarbanerjee.info</a><span>&nbsp;· who I am</span></li>
+        <li><a href={site.blog}>ayebee.me</a><span>&nbsp;· what I think</span></li>
+        <li><a href="https://substack.com/@ayebee4u" rel="me">Substack</a></li>
+        <li><a href="https://www.youtube.com/@ayebeetalks" rel="me">YouTube · AyeBee Talks</a></li>
+        <li><a href="https://linkedin.com/in/agnishwarbanerjee" rel="me">LinkedIn</a></li>
+        <li><a href="https://x.com/AyeBee_me" rel="me">X</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h2>Say hello</h2>
+      <a class="btn btn-light" href="/contact/">Contact form</a>
+    </div>
+  </div>
+  <div class="wrap base">
+    <span>© {year} Agnishwar Banerjee. All rights reserved. AyeBee™ and the AyeBee.online logo are trademarks of Agnishwar Banerjee. AyeBee Online is a personal project; everything here is my own work and opinion, not my employer's. <a href="/terms/">Terms of use</a></span>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</footer>

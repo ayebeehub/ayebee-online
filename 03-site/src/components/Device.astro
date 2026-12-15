@@ -1,0 +1,25 @@
+---
+// A tool as a device with a screen.
+import { glyphSvg } from '../lib/glyphs.mjs';
+import { noLabel, mix, luminance, TYPE_LABEL, STATUS_LABEL, pageHref } from '../lib/site.mjs';
+const { item, mode = 'button', pressed = false, hero = false } = Astro.props;
+const live = item.status === 'live' && item.colors;
+const body = live ? item.colors[0] : null;
+const fg = live ? item.colors[1] : null;
+const darkBody = live && luminance(body) < 0.2;
+const screen = live ? (darkBody ? mix(body, '#1F4D3A', 0.55) : mix('#1E3A66', body, 0.1)) : 'transparent';
+const bar = live ? (darkBody ? '#7FE0B0' : '#F2C14E') : '#B5AFA4';
+const num = item.no == null ? (item.status === 'live' ? '' : 'Soon') : noLabel(item.no);
+const label = `${item.name}, ${TYPE_LABEL[item.type]}, ${STATUS_LABEL[item.status]}${num ? ', ' + num : ''}`;
+const style = live ? `background:${body};color:${fg}` : '';
+const shot = item.art?.screen ? (item.art.screen.startsWith('/') ? item.art.screen : '/' + item.art.screen) : null;
+const bars = [40, 70, 55, 85].map(p => '<i style="height:' + p + '%;background:' + bar + '"></i>').join('');
+const inner = `<span class="screen" style="background:${screen};color:${bar}${live ? '' : ';border:2px dashed #B5AFA4'}">` +
+  (shot ? `<img src="${shot}" alt="" loading="lazy">` :
+  (glyphSvg(item.slug, 30) + '<span class="bars">' + bars + '</span>')) +
+  `</span><span class="cap"><b>${item.name}</b><span>${num}</span></span>`;
+const cls = `obj device${live ? '' : ' building'}${hero ? ' hero-obj' : ''}`;
+---
+{mode === 'button' && <button type="button" class={cls} style={style} data-pick={item.slug} aria-pressed={pressed ? 'true' : 'false'} aria-label={label} set:html={inner} />}
+{mode === 'link' && <a class={cls} style={style} href={pageHref(item)} aria-label={label} set:html={inner} />}
+{mode === 'static' && <div class={cls} style={style} role="img" aria-label={label} set:html={inner} />}

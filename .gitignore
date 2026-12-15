@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+release/
+02-seo-routing/out/
+.astro/
+.stage/
+
+# local backups / scratch
+.pre-*
+*.bak
+*.bak-*
+
+# environment
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
+*.log

@@ -1,0 +1,18 @@
+---
+// Screenshot slot. Until a real screenshot exists (registry art.shot), draws a cover from the item's
+// glyph and colours, so no "[Screenshot]" placeholder text ever ships.
+import { glyphSvg } from '../lib/glyphs.mjs';
+import { mix } from '../lib/site.mjs';
+const { item, caption = null, eager = false } = Astro.props;
+const raw = item.art?.shot || null;
+const shot = raw ? (raw.startsWith('http') || raw.startsWith('/') ? raw : '/' + raw) : null;
+const main = item.colors?.[0] || '#D9D4CB';
+const ink = item.colors?.[1] || '#5A554D';
+const bg = item.colors ? mix(main, '#FBFAF7', 0.82) : '#E9E5DE';
+---
+<div class="shot" style={`background:${bg};color:${item.colors ? main : '#8C867C'}`}>
+  {shot
+    ? <img src={shot} alt={`${item.name}, screenshot`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    : <Fragment set:html={glyphSvg(item.slug, 64)} />}
+  {!shot && caption && <span class="cap">{caption}</span>}
+</div>

@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site, LESSONS_HOME } from '../../lib/site.mjs';
+const effective = '22 November 2026', updated = '24 November 2026';
+---
+<Base page={{ kind: 'terms' }} description="The terms for using ayebee.online, AyeBee Lessons, and the tools and experiments on the shelf.">
+  <div class="wrap inner">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/">The shelf</a><span aria-hidden="true">/</span><span aria-current="page">Terms of use</span></nav>
+    <h1 class="page-h1">Terms of use</h1>
+    <p class="meta" style="margin:14px 0 0">In effect from {effective} · Last updated {updated}</p>
+    <div class="prose terms" style="margin-top:32px">
+      <p>These terms cover ayebee.online and its subdomains: <a href={LESSONS_HOME}>lessons.ayebee.online</a>, tools.ayebee.online and lab.ayebee.online, plus the apps they link to on ayebee.xyz while those move over. The site is a personal project run by me, Agnishwar Banerjee, from Bengaluru, India. By using it, you agree to these terms. If you don't, please don't use the site.</p>
+
+      <h2>1. Lessons are for learning, not advice</h2>
+      <p>The lessons explain topics in general terms so you can understand them. They are not financial, investment, tax, legal, medical, psychological or other professional advice, and they don't account for your circumstances.</p>
+      <ul>
+        <li><strong>Money and investing.</strong> I am not a SEBI-registered investment adviser or research analyst. Nothing here is a recommendation to buy, sell or hold anything. Check with a qualified adviser before you act.</li>
+        <li><strong>Security and privacy.</strong> Following a lesson does not make any device, account or organisation secure. Cybersecurity Fundamentals is an independent study aid. It is not affiliated with, endorsed by or a substitute for ISACA or any certification.</li>
+        <li><strong>Neville Goddard lessons.</strong> These summarise and interpret his teaching, for study and reflection. They make no claim that any practice will produce a particular result, and they are not a substitute for medical or mental health care.</li>
+        <li><strong>Prices and third parties.</strong> GPU rental prices and other third-party details carry a date and go out of date. When you rent, buy or sign up anywhere, that provider's terms and prices apply, and you pay them, not me.</li>
+      </ul>
+
+      <h2>2. Tools and experiments are as they are</h2>
+      <ul>
+        <li>Tools and experiments are provided "as is". They may change, break, show wrong results or disappear without notice.</li>
+        <li><strong>SeeMyMoney</strong> is a demo running on dummy data. Don't enter real financial information into it.</li>
+        <li><strong>ASS Screener</strong> scores reflect my own tests and methods at a point in time. They are not a definitive ranking of any model or vendor.</li>
+        <li><strong>BLR Now</strong> shows weather, air quality, traffic and news from third-party sources. It can be delayed or wrong. Don't rely on it for decisions about health or safety.</li>
+      </ul>
+
+      <h2>3. Please don't</h2>
+      <ul>
+        <li>attack, overload, probe or try to break into the site, the server or any app on it;</li>
+        <li>scrape it in a way that degrades it for others (polite crawlers that respect robots.txt are welcome);</li>
+        <li>republish, sell or pass off lessons, text, images or code from the site as your own;</li>
+        <li>use the contact form or waitlists to send spam or anything unlawful or abusive.</li>
+      </ul>
+
+      <h2>4. Who owns what</h2>
+      <p>Unless stated otherwise, the lessons, writing, images, design and code on this site are © Agnishwar Banerjee. You're welcome to read and use them for your own learning, link to any page, and quote short passages with credit and a link. Anything beyond that needs my written permission.</p>
+      <p>AyeBee™, AyeBee Online and the AyeBee.online logo are trademarks of Agnishwar Banerjee. Other names and marks mentioned on the site, including ISACA, YouTube, Ghost and the AI model and cloud providers, belong to their owners. Mentioning them implies no affiliation or endorsement. Works quoted or summarised in a lesson remain the property of their rights holders.</p>
+
+      <h2>5. Messages, waitlists and your data</h2>
+      <ul>
+        <li><strong>Contact form.</strong> Your name, email and message reach me through a notification service, so I can reply. I don't add you to any list.</li>
+        <li><strong>Waitlists.</strong> Your email is stored as a member of my blog, <a href={site.blog}>ayebee.me</a> (Ghost), tagged with the lesson you asked about. You get one email when that lesson ships. You are not subscribed to a newsletter.</li>
+        <li>The site shows no advertising and runs no third-party analytics. The server keeps standard access logs (such as IP address and pages requested) for security and troubleshooting.</li>
+        <li>YouTube thumbnails load from YouTube. A video player loads from YouTube only when you press play, and YouTube's own terms and privacy policy then apply.</li>
+        <li>To see, correct or delete what I hold about you, use the <a href="/contact/">contact form</a> and I'll act on it.</li>
+      </ul>
+
+      <h2>6. Links to other sites</h2>
+      <p>The site links to my other sites and to third parties. I'm not responsible for third-party sites, their content or their practices.</p>
+
+      <h2>7. No warranty, limited liability</h2>
+      <p>To the extent the law allows, the site and everything on it are provided without warranties of any kind, and I am not liable for any loss or damage from using, or not being able to use, the site, its lessons or its tools. Nothing in these terms limits liability that cannot be limited under applicable law.</p>
+
+      <h2>8. Changes</h2>
+      <p>I may update these terms. The date at the top shows the latest version, and continuing to use the site after a change means you accept it.</p>
+
+      <h2>9. Law and disputes</h2>
+      <p>These terms are governed by the laws of India. The courts at Bengaluru, Karnataka have exclusive jurisdiction over any dispute about them or the site.</p>
+
+      <h2>10. Contact</h2>
+      <p>Questions about these terms, or permission requests: <a href="/contact/">the contact form</a>.</p>
+    </div>
+  </div>
+</Base>

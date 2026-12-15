@@ -1,0 +1,103 @@
+{
+  "_readme": "The ship log. One entry per event, any order (the site sorts newest first). slug ties an entry to a thing and shows it on that thing's page too; leave slug out for site-wide entries. Dates are ISO (2026-11-02). Keep each line short, in my voice.",
+  "entries": [
+    {
+      "date": "2026-11-22",
+      "text": "AyeBee Online opens: 10 things on the shelf, every one of them finished, which is more than my bookshelf at home can say."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "rentagpu",
+      "text": "Shipped as No. 001."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "imagen",
+      "text": "Shipped as No. 002."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "see1day",
+      "text": "Shipped as No. 003."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "blrnow",
+      "text": "Shipped as No. 004."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "seemymoney",
+      "text": "Shipped as No. 005."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "abass",
+      "text": "Shipped as No. 006."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "ai-transformers-explained",
+      "text": "Shipped as No. 007."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "cybersecurity-fundamentals",
+      "text": "Shipped as No. 008."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "neville-goddard-summary",
+      "text": "Shipped as No. 009."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "neville-goddard-imagination-in-practice",
+      "text": "Shipped as No. 010."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "rentagpu",
+      "text": "Moved to lessons.ayebee.online/rentagpu."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "imagen",
+      "text": "Moved to lessons.ayebee.online/self-hosted-image-generation."
+    },
+    {
+      "date": "2026-11-22",
+      "slug": "cybersecurity-fundamentals",
+      "text": "Moved to lessons.ayebee.online/cybersecurity-fundamentals."
+    },
+    {
+      "date": "2026-11-24",
+      "text": "New logo across the shelf, a terms of use page, and the latest AyeBee Talks clips on shelf four."
+    },
+    {
+      "date": "2026-11-26",
+      "slug": "browser-fingerprinting",
+      "text": "Shipped as No. 011."
+    },
+    {
+      "date": "2026-12-02",
+      "slug": "personal-finance-explained",
+      "text": "Shipped as No. 012. Built with ChatGPT from an AB brief, reviewed and deployed here."
+    },
+    {
+      "date": "2026-12-10",
+      "slug": "daru",
+      "text": "Shipped as No. 013 — AyeBee DARU, built by Gemini Hydrogen and self-hosted at daru.ayebee.online."
+    },
+    {
+      "date": "2026-12-15",
+      "slug": "afterhello",
+      "text": "Shipped as No. 014."
+    },
+    {
+      "date": "2026-12-15",
+      "slug": "ai-agents-short-primer",
+      "text": "Shipped as No. 015."
+    }
+  ]
+}

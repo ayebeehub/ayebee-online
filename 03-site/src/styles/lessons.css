@@ -1,0 +1,60 @@
+/* AyeBee Lessons home: same family, its own look. A paper table of contents rather than a shelf. */
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 400; font-display: swap; src: url(/fonts/bricolage-400.woff2) format('woff2'); }
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 600; font-display: swap; src: url(/fonts/bricolage-600.woff2) format('woff2'); }
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 800; font-display: swap; src: url(/fonts/bricolage-800.woff2) format('woff2'); }
+@font-face { font-family: 'DM Mono'; font-weight: 400; font-display: swap; src: url(/fonts/dmmono-400.woff2) format('woff2'); }
+:root { --paper: #FBFAF7; --ink: #22201C; --quiet: #5A554D; --rule: #DCD6CC; --wall: #E4E1DB; --dash: #8C867C; --sans: 'Bricolage Grotesque', system-ui, sans-serif; --mono: 'DM Mono', ui-monospace, monospace; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.5; }
+a { color: var(--ink); text-underline-offset: 3px; } a:hover { color: #8A3F18; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.page { max-width: 1040px; margin: 0 auto; padding: 0 40px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0; border-bottom: 2px solid var(--ink); }
+.top a { text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; }
+.top .back { font-family: var(--mono); font-size: 13px; font-weight: 400; }
+header.title { padding: 64px 0 40px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+header.title h1 { margin: 0; font-size: clamp(56px, 9vw, 112px); line-height: .9; font-weight: 800; letter-spacing: -.045em; }
+header.title p { margin: 18px 0 0; font-size: 20px; max-width: 560px; color: #3B3833; }
+.count { font-family: var(--mono); font-size: 13px; color: var(--quiet); text-align: right; line-height: 1.8; white-space: nowrap; }
+.group { margin: 0 0 48px; }
+.band { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; font-weight: 800; font-size: 20px; }
+.band svg { width: 26px; height: 26px; flex-shrink: 0; }
+.band small { margin-left: auto; font-family: var(--mono); font-weight: 400; font-size: 12px; opacity: .85; }
+.blurb { margin: 12px 4px 4px; color: var(--quiet); font-size: 16px; }
+ol { list-style: none; margin: 0; padding: 0; }
+li.lesson { display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center; padding: 20px 4px; border-bottom: 1px solid var(--rule); }
+li.lesson .no { font-family: var(--mono); font-size: 14px; color: var(--quiet); }
+li.lesson h2 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+li.lesson h2 a { text-decoration: none; }
+li.lesson p { margin: 4px 0 0; color: #3B3833; }
+li.lesson .notes { font-family: var(--mono); font-size: 12px; color: var(--quiet); margin-top: 6px; display: inline-block; }
+li.lesson.building h2, li.lesson.building p { color: var(--quiet); }
+.go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.go:hover { background: #8A3F18; color: var(--paper); }
+.wait { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px dashed var(--dash); color: var(--quiet); text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap; }
+footer { margin-top: 32px; background: #103010; color: #CFC9BF; }
+footer .page { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-family: var(--mono); font-size: 12px; line-height: 1.7; }
+footer a { color: #F2EFE8; }
+/* box-set tabs: a sticky strip, sideways-scrolling on narrow screens */
+.tabs { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); margin: 0 0 32px; }
+.tabs-in { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding: 0 16px; }
+.tabs-in::-webkit-scrollbar { display: none; }
+.tab { --c: var(--ink); --ci: var(--paper); flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+  border: 2px solid var(--c); border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; white-space: nowrap; background: var(--paper); }
+.tab svg { width: 18px; height: 18px; color: var(--c); }
+.tab .n { font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--quiet); }
+.tab:hover { color: var(--ink); background: var(--wall); }
+.tab[aria-current="true"] { background: var(--c); color: var(--ci); }
+.tab[aria-current="true"] svg, .tab[aria-current="true"] .n { color: var(--ci); }
+@media (min-width: 641px) { .tabs-in { flex-wrap: wrap; overflow-x: visible; gap: 6px; } .tab { padding: 0 12px; font-size: 14px; gap: 6px; } }
+.tabbed .group { scroll-margin-top: 80px; }
+#lessons { scroll-margin-top: 72px; min-height: 50vh; }
+.group[hidden] { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) {
+  .tabs { margin: 0 -16px 24px; } .tabs-in { padding: 10px 16px; } .tab { font-size: 14px; padding: 0 14px; }
+  .page { padding: 0 16px; }
+  header.title { grid-template-columns: 1fr; padding: 40px 0 28px; } header.title h1 { font-size: 52px; } .count { text-align: left; }
+  li.lesson { grid-template-columns: 1fr; gap: 8px; } li.lesson h2 { font-size: 24px; }
+  .band { font-size: 17px; }
+}

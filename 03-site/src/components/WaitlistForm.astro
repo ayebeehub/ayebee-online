@@ -1,0 +1,14 @@
+---
+// "Tell me when it ships". Posts to /api/waitlist, which adds the email to the ayebee.me Ghost member
+// list with the label waitlist-<slug> (and no newsletter subscription).
+const { item } = Astro.props;
+---
+<form class="waitlist" id="waitlist" method="post" action="/api/waitlist" data-ajax novalidate>
+  <label>Email<input class="field" type="email" name="email" autocomplete="email" required maxlength="200" /></label>
+  <input type="hidden" name="slug" value={item.slug} />
+  <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <input type="hidden" name="t" value="" />
+  <button class="btn btn-solid btn-lg" type="submit">Tell me when it ships</button>
+  <span class="small">One email when it launches. Nothing else{item.slug === 'personal-privacy' ? ', which seems only fair for a lesson about privacy' : ''}.</span>
+  <p class="form-msg" role="status" aria-live="polite"></p>
+</form>

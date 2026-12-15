@@ -1,0 +1,18 @@
+---
+// A lesson as a book spine. mode: "button" (homepage shelf), "link" (inner pages) or "static" (decor).
+import { glyphSvg } from '../lib/glyphs.mjs';
+import { hashOf, noLabel, TYPE_LABEL, STATUS_LABEL, pageHref } from '../lib/site.mjs';
+const { item, mode = 'button', hero = false, small = false, pressed = false, cls: extra = '' } = Astro.props;
+const h = hashOf(item.slug);
+const w = small ? 56 + (h % 8) : 66 + (h % 13);
+const ht = small ? 190 + (h % 26) : 260 + ((h >> 4) % 31);
+const live = item.status === 'live';
+const style = `--w:${w}px;--h:${ht}px;` + (live && item.colors ? `background:${item.colors[0]};color:${item.colors[1]};` : '');
+const cls = `obj spine${live ? '' : ' building'}${hero ? ' hero-obj' : ''}${extra ? ' ' + extra : ''}`;
+const num = item.no == null ? (live ? '' : 'Soon') : noLabel(item.no);
+const label = `${item.name}, ${TYPE_LABEL[item.type]}, ${STATUS_LABEL[item.status]}${num ? ', ' + num : ''}`;
+const inner = `<span class="no">${num || '&nbsp;'}</span><span class="t">${item.spineName || item.name}</span>${glyphSvg(item.slug, 22)}`;
+---
+{mode === 'button' && <button type="button" class={cls} style={style} data-pick={item.slug} aria-pressed={pressed ? 'true' : 'false'} aria-label={label} set:html={inner} />}
+{mode === 'link' && <a class={cls} style={style} href={pageHref(item)} aria-label={label} set:html={inner} />}
+{mode === 'static' && <div class={cls} style={style} role="img" aria-label={hero ? `${label}, taken off the shelf` : label} set:html={inner} />}

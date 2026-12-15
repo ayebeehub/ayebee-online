@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/site.mjs';
+---
+<Base page={{ kind: 'about' }} description="What AyeBee Online is, how it is hosted, and who makes it.">
+  <div class="wrap inner">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/">The shelf</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav>
+    <h1 class="page-h1">About this shelf</h1>
+    <div class="prose" style="margin-top:32px">
+      <p>AyeBee is where the things I build after office hours end up: lessons for people who want to understand a topic properly, tools I needed and couldn't find, and experiments that exist mainly because I wanted to see whether they would work. Some graduate; some quietly go into storage.</p>
+      <p>Everything here runs on one server that I administer myself, as a sort of maker-cum-night-shift-sysadmin, which is either admirable self-reliance or a long-running argument with Docker, depending on the week. ITGuy, my ever faithful server and infrastructure agent, does a fair share of the heavy lifting, and takes none of the credit (I see to that).</p>
+      <p>I'm Agnishwar Banerjee. The longer version of who I am lives at <a href={site.owner.url}>agnishwarbanerjee.info</a>, and what I think, at length, at <a href={site.blog}>ayebee.me</a>. This page is just the shelf.</p>
+    </div>
+    <p style="margin-top:40px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-solid btn-lg" href="/">Back to the shelf</a><a class="btn btn-lg" href="/contact/">Say hello</a></p>
+  </div>
+</Base>

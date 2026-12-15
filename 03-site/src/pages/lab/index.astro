@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cartridge from '../../components/Cartridge.astro';
+import ShelfList from '../../components/ShelfList.astro';
+import { ctx, shelfOrder } from '../../lib/site.mjs';
+const items = shelfOrder(ctx.items.filter(i => i.type === 'experiment' && i.status !== 'retired'));
+---
+<Base page={{ kind: 'shelf', shelf: 'experiments' }} nav="experiments" description="Experiments: small things built mainly to see whether they would work.">
+  <div class="wrap inner">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/">The shelf</a><span aria-hidden="true">/</span><span aria-current="page">Experiments</span></nav>
+    <h1 class="page-h1">Experiments</h1>
+    <p class="lede">Small things that exist mainly because I wanted to see whether they would work. Most of them did, eventually.</p>
+    <div class="row row-labs" style="margin-top:24px">{items.map(it => <Cartridge item={it} mode="link" />)}</div>
+    <div class="plank" aria-hidden="true"></div>
+    <ShelfList items={items} />
+  </div>
+</Base>

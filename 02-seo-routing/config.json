@@ -1,0 +1,136 @@
+{
+  "_readme": "Kit-local settings for item 2. The registry stays the source of truth for content; this file only holds routing and schema choices the registry does not carry.",
+  "assets": {
+    "logo": "https://ayebee.online/brand/logo-512.png",
+    "_logo_note": "Must exist before launch: square PNG, at least 112x112, the final logo mark. Path is a placeholder until the refined mark ships."
+  },
+  "language": "en-IN",
+  "canonicalOverride": {
+    "ayebee-talks": "/talks/",
+    "_note": "The Talks series is already the /talks/ page, so /make/ayebee-talks/ 301s there instead of being a duplicate."
+  },
+  "applicationCategory": {
+    "_note": "schema.org SoftwareApplication category per tool or experiment. Defaults, change freely.",
+    "abass": "DeveloperApplication",
+    "seemymoney": "FinanceApplication",
+    "budgetio": "FinanceApplication",
+    "see1day": "GameApplication",
+    "blrnow": "LifestyleApplication",
+    "daru": "BusinessApplication",
+    "afterhello": "LifestyleApplication"
+  },
+  "legacyApex": {
+    "host": "ayebee.xyz",
+    "to": "https://agnishwarbanerjee.info/",
+    "enabled": false,
+    "_note": "v2 direction (27 Oct): the ayebee.xyz apex folds into agnishwarbanerjee.info. Off until that content has actually moved. Subdomains such as cloud. and status. are never touched."
+  },
+  "legacyHostFallbacks": [
+    {
+      "host": "lessons.ayebee.xyz",
+      "to": "https://lessons.ayebee.online/",
+      "preservePath": true,
+      "enabled": true,
+      "_note": "Catches anything on lessons.ayebee.xyz outside /image-generation/ (its root, stray paths). Turn on together with imagen."
+    }
+  ],
+  "cutover": {
+    "_note": "Flip one to true only after that app works under its new base path. Then re-run build.mjs and copy out/traefik/ayebee-online-redirects.yml to the VPS.",
+    "rentagpu": true,
+    "imagen": true,
+    "see1day": false,
+    "blrnow": false,
+    "seemymoney": false,
+    "abass": false,
+    "cybersecurity-fundamentals": true,
+    "_note_cyber": "cybersecurity-fundamentals: set true by adopt-live-lessons.sh once the lesson answers at its new folder; switches on the 301 from /isaaca-cybersecurity-fundamentals/."
+  },
+  "appPort": {
+    "_note": "Container port each app listens on, for the new path routers. 80 for nginx static builds.",
+    "rentagpu": 80,
+    "imagen": 80,
+    "see1day": 80,
+    "blrnow": 80,
+    "seemymoney": 80,
+    "abass": 80
+  },
+  "traefik": {
+    "entrypoint": "websecure",
+    "certresolver": "letsencrypt",
+    "redirectPriority": 10000
+  },
+  "otherDomains": {
+    "_note": "robots.txt for the three domains outside ayebee.online. All stay crawlable: a crawler has to be able to fetch a legacy URL to see its 301. Sitemap is listed only where one is known to exist.",
+    "agnishwarbanerjee.info": {
+      "sitemap": null,
+      "disallow": [],
+      "placeAt": "/docker/static-agnishwar/site/robots.txt"
+    },
+    "ayebee.me": {
+      "sitemap": "https://ayebee.me/sitemap.xml",
+      "disallow": [
+        "/ghost/",
+        "/p/",
+        "/email/",
+        "/r/"
+      ],
+      "placeAt": "Ghost theme root (robots.txt next to package.json), then re-upload the theme"
+    },
+    "ayebee.xyz": {
+      "sitemap": null,
+      "disallow": [],
+      "placeAt": "the ayebee.xyz apex web root (only until legacyApex is switched on; after that the apex is a 301 and needs no file)"
+    }
+  },
+  "palette": {
+    "_note": "The fixed object palette from the brief: 10 colours, [main, ink]. New things take a colour from here (ingest picks one not already used in the same box). The last three were left unnamed in the brief; these values are a proposal, change them before the first new lesson uses one.",
+    "obj-green": [
+      "#1F4D3A",
+      "#F2EFE8"
+    ],
+    "obj-rust": [
+      "#B4532A",
+      "#FBF3EC"
+    ],
+    "obj-blue": [
+      "#2F5DA8",
+      "#FFFFFF"
+    ],
+    "obj-mustard": [
+      "#D9A53A",
+      "#22201C"
+    ],
+    "obj-graphite": [
+      "#2B2D33",
+      "#F2F2F2"
+    ],
+    "obj-plum": [
+      "#6B4E8C",
+      "#FFFFFF"
+    ],
+    "obj-tape": [
+      "#3A3632",
+      "#F2EFE8"
+    ],
+    "obj-teal": [
+      "#2E6F6B",
+      "#F2EFE8"
+    ],
+    "obj-brick": [
+      "#9E3B4F",
+      "#FBF3EC"
+    ],
+    "obj-olive": [
+      "#5E6B2A",
+      "#F4F1E6"
+    ]
+  },
+  "lessonHosting": {
+    "_note": "Shared hosting (22 Nov): every lesson is a folder under dir, served by the static-ayebeeonline container at https://lessons.ayebee.online/<folder>/. No per-lesson container, compose file or Traefik label. Drop the folder in, done.",
+    "mode": "shared",
+    "dir": "/docker/ayebee-lessons",
+    "backupDir": "/docker/ayebee-lessons-backup",
+    "stagingDir": "/docker/ayebee-lessons-staging",
+    "previewPort": 8099
+  }
+}

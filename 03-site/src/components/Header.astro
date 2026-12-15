@@ -1,0 +1,28 @@
+---
+import Logo from './Logo.astro';
+import { LESSONS_HOME } from '../lib/site.mjs';
+const { current } = Astro.props;
+const links = [
+  { id: 'lessons', href: LESSONS_HOME, text: 'Lessons' },
+  { id: 'tools', href: '/tools/', text: 'Tools' },
+  { id: 'experiments', href: '/lab/', text: 'Experiments' },
+  { id: 'talks', href: '/talks/', text: 'Talks' },
+  { id: 'writing', href: 'https://ayebee.me', text: 'Writing ↗' },
+  { id: 'contact', href: '/contact/', text: 'Contact' },
+];
+---
+<header class="wrap site-header">
+  <a href="/" class="brand" aria-label="AyeBee Online, home">
+    <Logo width={172} cls="brand-logo" />
+    <span class="brand-tag">Things I make</span>
+  </a>
+  <nav class="main-nav" aria-label="Main">
+    {links.map(l => <a href={l.href} aria-current={current === l.id ? 'page' : undefined}>{l.text}</a>)}
+  </nav>
+  <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22201C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg>
+  </button>
+</header>
+<nav id="mobile-menu" class="mobile-menu" aria-label="Main">
+  <ul>{links.map(l => <li><a href={l.href}>{l.text}</a></li>)}<li><a href="/about/">About</a></li></ul>
+</nav>

@@ -1,0 +1,145 @@
+---
+// lessons.ayebee.online/ : the AyeBee Lessons home. Built with the apex site, moved to the lessons host
+// by scripts/assemble.mjs. Self-contained (inline CSS, fonts copied alongside), absolute links to the apex.
+import '../../styles/lessons.css';
+import { ctx, APEX, LESSONS_HOME, noLabel, live, episodes } from '../../lib/site.mjs';
+import { glyphSvg } from '../../lib/glyphs.mjs';
+import { logoSvg } from '../../lib/mark.mjs';
+import { graphFor, metaFor } from '../../../../02-seo-routing/lib/jsonld.mjs';
+const page = { kind: 'lessonsHome' };
+const meta = metaFor(ctx, page);
+const json = JSON.stringify(graphFor(ctx, page, { episodes })).replace(/</g, '\\u003c');
+const lessons = ctx.ordered.filter(i => i.type === 'lesson' && i.status !== 'retired');
+const loose = lessons.filter(i => !i.box);
+const liveN = lessons.filter(live).length;
+const desc = 'Interactive guides by Agnishwar Banerjee. Each lesson teaches one topic properly: rented GPUs, local image models, privacy, money and more.';
+const year = new Date().getFullYear();
+const groups = [...ctx.boxes.map(b => ({ box: b, items: b.items })), ...(loose.length ? [{ box: null, items: loose }] : [])];
+// one tab per box set (plus "All" and "On their own"); the key is also the URL hash, e.g. lessons.ayebee.online/#inner-work
+const tabs = groups.map(g => ({ key: g.box ? g.box.slug : 'on-their-own', name: g.box ? g.box.name : 'On their own', box: g.box,
+  n: g.items.length, liveN: g.items.filter(live).length }));
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{meta.title}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={LESSONS_HOME} />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0A0A0B" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:site_name" content="AyeBee Lessons" /><meta property="og:title" content={meta.title} />
+  <meta property="og:description" content={desc} /><meta property="og:url" content={LESSONS_HOME} />
+  <meta property="og:type" content="website" /><meta property="og:image" content={`${APEX}/og/lessons.png`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={json} />
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <a href={`${APEX}/`} aria-label="AyeBee Online, the whole shelf">
+        <Fragment set:html={logoSvg({ width: 160 })} />
+      </a>
+      <a class="back" href={`${APEX}/`}>← The whole shelf</a>
+    </div>
+    <header class="title">
+      <div>
+        <h1>AyeBee Lessons</h1>
+        <p>Interactive guides, each one teaching a single topic properly, for people who would rather understand the machine than just press its buttons.</p>
+      </div>
+      <p class="count">{liveN} live {liveN === 1 ? 'lesson' : 'lessons'}</p>
+    </header>
+    <nav class="tabs" aria-label="Box sets">
+      <div class="tabs-in">
+        <a class="tab" href="#all" data-key="all" aria-current="true">All <span class="n">{liveN}</span></a>
+        {tabs.map(t => (
+          <a class="tab" href={`#${t.key}`} data-key={t.key}
+             style={t.box ? `--c:${t.box.color};--ci:${t.box.labelInk}` : undefined}>
+            {t.box && <Fragment set:html={glyphSvg('box-' + t.box.slug, 18)} />}{t.name}{t.liveN > 0 && <span class="n"> {t.liveN}</span>}
+          </a>
+        ))}
+      </div>
+    </nav>
+    <p class="sr" aria-live="polite" id="tab-status"></p>
+    <main id="lessons">
+      {groups.map(g => (
+        <section class="group" id={g.box ? g.box.slug : 'on-their-own'} data-key={g.box ? g.box.slug : 'on-their-own'}
+                 data-name={g.box ? g.box.name : 'On their own'} aria-labelledby={g.box ? `g-${g.box.slug}` : 'g-loose'}>
+          {g.box ? (
+            <>
+              <h2 class="band" id={`g-${g.box.slug}`} style={`background:${g.box.color};color:${g.box.labelInk};margin:0`}>
+                <Fragment set:html={glyphSvg('box-' + g.box.slug, 26)} />{g.box.name}
+                <small>Box set · <a href={`${APEX}${g.box.pagePath}`} style={`color:${g.box.labelInk}`}>about it</a></small>
+              </h2>
+              {g.box.blurb && <p class="blurb">{g.box.blurb}</p>}
+            </>
+          ) : <h2 class="band" id="g-loose" style="background:var(--wall);margin:0">On their own</h2>}
+          <ol>
+            {g.items.map(it => (
+              <li class={`lesson${live(it) ? '' : ' building'}`}>
+                <span class="no">{it.no != null ? noLabel(it.no) : 'Soon'}</span>
+                <div>
+                  <h2><a href={live(it) ? it.currentUrl : `${APEX}${it.pagePath}`}>{it.name}</a></h2>
+                  <p>{it.oneLiner}</p>
+                  <a class="notes" href={`${APEX}${it.pagePath}`}>The notes →</a>
+                </div>
+                {live(it)
+                  ? <a class="go" href={it.currentUrl} target="_blank" rel="noopener noreferrer">Start the lesson ↗</a>
+                  : <a class="wait" href={`${APEX}${it.pagePath}#waitlist`}>Tell me when it ships</a>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </main>
+  </div>
+  <script is:inline>
+  // Box-set tabs. Without JavaScript the tabs are plain jump links and every section shows.
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('.tabs .tab'));
+    var groups = [].slice.call(document.querySelectorAll('.group'));
+    var status = document.getElementById('tab-status');
+    var main = document.getElementById('lessons');
+    if (!tabs.length || !groups.length) return;
+    document.documentElement.classList.add('tabbed');
+    var keys = tabs.map(function (t) { return t.dataset.key; });
+    function show(key, scroll) {
+      if (keys.indexOf(key) < 0) key = 'all';
+      tabs.forEach(function (t) {
+        var on = t.dataset.key === key;
+        if (on) { t.setAttribute('aria-current', 'true'); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+        else t.removeAttribute('aria-current');
+      });
+      var shown = 0, name = 'all box sets';
+      groups.forEach(function (g) {
+        var on = key === 'all' || g.dataset.key === key;
+        g.hidden = !on;
+        if (on) { shown += g.querySelectorAll('li.lesson:not(.building)').length; if (key !== 'all') name = g.dataset.name; }
+      });
+      status.textContent = 'Showing ' + name + ': ' + shown + (shown === 1 ? ' live lesson' : ' live lessons');
+      if (scroll && main.getBoundingClientRect().top < 0) main.scrollIntoView({ block: 'start' });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        e.preventDefault();
+        var key = t.dataset.key;
+        history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
+        show(key, true);
+      });
+    });
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1), true); });
+    show(location.hash.slice(1) || 'all', false);
+  })();
+  </script>
+  <footer>
+    <div class="page">
+      <span>© {year} Agnishwar Banerjee. AyeBee Lessons is part of <a href={`${APEX}/`}>AyeBee Online</a>, a personal project; my own work and opinion, not my employer's.</span>
+      <span><a href={`${APEX}/about/`}>About</a> · <a href={`${APEX}/terms/`}>Terms</a> · <a href={`${APEX}/contact/`}>Contact</a> · <a href={ctx.site.owner.url}>Who made this</a></span>
+    </div>
+  </footer>
+</body>
+</html>

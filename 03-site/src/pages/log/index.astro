@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { log, fmtDate, itemBySlug, pageHref, noLabel } from '../../lib/site.mjs';
+---
+<Base page={{ kind: 'log' }} description="The AyeBee Online ship log: what shipped, moved or changed, newest first.">
+  <div class="wrap inner">
+    <nav aria-label="Breadcrumb" class="crumbs"><a href="/">The shelf</a><span aria-hidden="true">/</span><span aria-current="page">Ship log</span></nav>
+    <h1 class="page-h1">Ship log</h1>
+    <p class="lede">What shipped, moved or changed, newest first. Mostly for me; you are welcome to read along.</p>
+    <div style="margin-top:40px;max-width:860px">
+      {log.length ? (
+        <ul class="loglist">
+          {log.map(e => {
+            const it = e.slug ? itemBySlug(e.slug) : null;
+            return <li><time datetime={e.date}>{fmtDate(e.date)}</time><span>{it && <><a href={pageHref(it)}><strong>{it.no != null ? noLabel(it.no) + ' ' : ''}{it.name}</strong></a>. </>}{e.text}</span></li>;
+          })}
+        </ul>
+      ) : <p class="empty">The first entries go in on launch day. Until then the log is, appropriately, still on the workbench.</p>}
+    </div>
+  </div>
+</Base>
