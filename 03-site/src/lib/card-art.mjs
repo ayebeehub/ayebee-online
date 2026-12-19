@@ -362,6 +362,117 @@ const SCENES = {
   },
 };
 
+
+// ---------------------------------------------------------------- builds shelf (Dec 2026)
+// Six builds carried over from the old portfolio. Wordless; each one says what the thing does.
+const BUILDS = {
+  // ITGuy: a phone chatting to a container, through one narrow vetted gate
+  itguy: (C) => svg(field(C, { dark: true }) +
+    glow(240, 190, 130, MINT, .2) +
+    // phone
+    `<g filter="url(#sh)">${card(96, 66, 150, 268, D(C, .35), 26)}</g>` +
+    card(108, 78, 126, 244, D(C, .15), 18, 'sh2') +
+    card(120, 92, 74, 34, MINT, 12, 'sh2') + card(150, 138, 96, 34, L(C, .55), 12, 'sh2') +
+    card(120, 184, 86, 34, MINT, 12, 'sh2') + card(150, 230, 84, 26, L(C, .55), 10, 'sh2') +
+    // the gate: one dashed line, one lock
+    p('M262 196H356', 'none', MINT, 2.5, 'stroke-dasharray="5 9" opacity=".75"') +
+    `<g filter="url(#sh2)">${r(282, 172, 46, 48, PAPER, 10)}</g>` +
+    p('M292 172v-11a13 13 0 0 1 26 0v11', 'none', D(C, .45), 6) + c(305, 192, 5, GOLD) + r(303, 197, 4, 9, GOLD, 2) +
+    // container with a health light
+    `<g filter="url(#sh)">${r(372, 128, 176, 140, D(C, .25), 16)}</g>` +
+    [0, 1, 2].map(k => r(388, 146 + k * 40, 144, 30, D(C, .05), 8) + c(410, 161 + k * 40, 6, [MINT, GOLD, MINT][k]) + r(426, 157 + k * 40, 88, 8, WHITE, 4, 'opacity=".28"')).join('') +
+    p('M400 268v22M520 268v22', 'none', L(C, .3), 4, 'opacity=".5"') + r(382, 288, 156, 10, L(C, .18), 5, 'opacity=".55"'),
+    'A phone chatting to a container through one locked gate'),
+
+  // WeGro: a double helix (the Business DNA) inside four orbiting agents, over a revenue line
+  wegro: (C) => {
+    const helix = (x0, amp) => Array.from({ length: 22 }, (_, i) => {
+      const t = i / 21, x = 60 + t * 240, y = 200 + Math.sin(t * Math.PI * 2.4) * amp;
+      return c(x, y, 5, i % 2 ? MINT : PAPER, 'opacity=".85"');
+    }).join('');
+    const tons = Array.from({ length: 11 }, (_, i) => {
+      const t = i / 10, x = 60 + t * 240, y = 200 + Math.sin(t * Math.PI * 2.4) * 44;
+      return r(x - 2, y - 8, 4, 16, GOLD, 2, 'opacity=".45"');
+    }).join('');
+    return svg(field(C, { dark: true }) +
+      glow(180, 210, 120, MINT, .18) + tons +
+      p('M60 200 C 60 150, 60 250, 300 200', 'none', L(MINT, .3), 2, 'opacity=".4"') +
+      helix(60, 44) +
+      [[430, 66], [470, 168], [430, 268], [512, 214]].map(([x, y], i) =>
+        card(x, y, 96, 54, D(C, .28), 12, 'sh2') + c(x + 22, y + 27, 8, [MINT, GOLD, MINT, GOLD][i]) +
+        r(x + 38, y + 20, 42, 6, WHITE, 3, 'opacity=".45"') + r(x + 38, y + 31, 28, 5, WHITE, 3, 'opacity=".22"')).join('') +
+      p('M300 200 C 360 200, 380 120, 430 92M300 200 C 370 200, 390 190, 470 195M300 200 C 370 200, 390 250, 430 292', 'none', L(MINT, .35), 1.8, 'stroke-dasharray="4 8"') +
+      p('M340 352 L400 340 L460 348 L520 318 L580 300', 'none', GOLD, 4) + c(580, 300, 7, GOLD),
+      'A double helix inside four orbiting agents, above a rising revenue line');
+  },
+
+  // Prospect Call Intelligence: a call turned into graded, coded rows
+  'prospect-call-intelligence': (C) => svg(field(C, { dark: true }) +
+    glow(170, 200, 120, PLUM, .22) +
+    [28, 62, 96, 120, 96, 74, 44].map((h, i) => r(64 + i * 22, 200 - h / 2, 12, h, i % 3 === 1 ? GOLD : L(C, .6), 6, 'opacity=".9"')).join('') +
+    p('M240 200H286', 'none', L(C, .7), 2.5, 'stroke-dasharray="5 9"') + p('M286 200l-10-7v14z', L(C, .7)) +
+    // coded rows: a quote bar plus its tag
+    `<g filter="url(#sh)">${card(306, 62, 268, 276, D(C, .32), 16)}</g>` +
+    [0, 1, 2, 3, 4].map(k => {
+      const y = 84 + k * 52, tag = [MINT, GOLD, RUST, BLUE, MINT][k];
+      return r(322, y, 150 - k * 8, 10, WHITE, 5, 'opacity=".5"') + r(322, y + 18, 96 - k * 6, 8, WHITE, 4, 'opacity=".22"') +
+        r(492, y - 2, 64, 34, tag, 8, 'opacity=".9"') + r(502, y + 10, 44, 8, D(tag, .45), 4, 'opacity=".8"');
+    }).join('') +
+    c(322, 356, 0, 'none'),
+    'A call waveform resolved into a column of coded, colour-tagged rows'),
+
+  // PRD to GTM: one document fanning out into a five-piece package
+  'prd-gtm': (C) => {
+    const out = [[430, 52], [470, 122], [430, 192], [470, 262], [430, 322]];
+    return svg(field(C) +
+      glow(170, 200, 120, L(C, .5), .5) +
+      `<g filter="url(#sh)">${card(78, 92, 128, 216, PAPER, 14)}</g>` +
+      r(96, 112, 92, 9, D(C, .35), 4) + [0, 1, 2, 3].map(k => r(96, 134 + k * 18, 92 - (k % 2) * 22, 7, '#CFC9BF', 3)).join('') +
+      r(96, 214, 54, 54, L(C, .6), 6) + p('M108 250l12-14 10 10 8-8', 'none', D(C, .2), 3) + c(136, 228, 5, GOLD) +
+      out.map(([x, y], i) => p(`M206 200 C 320 200, 340 ${y + 26}, ${x} ${y + 26}`, 'none', D(C, .25), 2, 'opacity=".45"')).join('') +
+      out.map(([x, y], i) =>
+        `<g filter="url(#sh2)">${card(x, y, 150, 52, PAPER, 10)}</g>` +
+        r(x + 12, y + 12, 28, 28, [GOLD, RUST, TEAL, BLUE, BRICK][i], 6) +
+        r(x + 50, y + 15, 84, 8, '#CFC9BF', 4) + r(x + 50, y + 29, 58, 6, '#E3DED5', 3)).join(''),
+      'One requirements document fanning out into a five-piece launch package');
+  },
+
+  // Equity Analysis: candles against a graded panel, bull and bear
+  'equity-analysis': (C) => svg(field(C, { dark: true }) +
+    glow(200, 220, 130, SKY, .16) +
+    [0, 1, 2, 3].map(k => r(56, 96 + k * 62, 320, 1, WHITE, 1, 'opacity=".14"')).join('') +
+    [[76, 250, 190, MINT], [136, 236, 168, RUST], [196, 246, 150, MINT], [256, 232, 132, MINT], [316, 244, 110, RUST]].map(([x, h, y, col]) =>
+      p(`M${x + 11} ${y - 22}V${y + h + 14}`, 'none', L(col, .3), 2) + r(x, y, 22, h, col, 4, 'opacity=".9"')).join('') +
+    `<g filter="url(#sh)">${card(420, 56, 170, 288, D(C, .3), 16)}</g>` +
+    Array.from({ length: 8 }, (_, k) => {
+      const y = 76 + k * 32, ok = [1, 1, 0, 1, 1, 1, 0, 1][k];
+      return c(446, y + 10, 10, ok ? MINT : 'none', ok ? '' : `stroke="${RUST}" stroke-width="2.5"`) +
+        (ok ? p(`M441 ${y + 10}l4 4 8-9`, 'none', D(C, .55), 3) : p(`M442 ${y + 6}l8 8M450 ${y + 6}l-8 8`, 'none', RUST, 2.5)) +
+        r(466, y + 4, 100 - k * 4, 8, WHITE, 4, 'opacity=".32"');
+    }).join('') +
+    r(420, 356, 170, 20, MINT, 6, 'opacity=".18"'),
+    'Candlesticks beside a column of graded checks, passes and failures'),
+
+  // E-commerce Listing Automation: a parcel moving down a line into finished listings
+  'ecommerce-automation': (C) => svg(field(C) +
+    glow(320, 320, 150, GOLD, .3) +
+    // conveyor
+    r(40, 318, 560, 16, D(C, .35), 8) + Array.from({ length: 12 }, (_, i) => c(64 + i * 46, 326, 5, L(C, .5))).join('') +
+    // raw parcel
+    `<g filter="url(#sh)">${p('M64 236l58-26 58 26v66l-58 26-58-26z', D(C, .45))}</g>` +
+    p('M64 236l58 26 58-26M122 262v66', 'none', L(C, .55), 2, 'opacity=".7"') + r(140, 214, 34, 24, GOLD, 4, 'opacity=".9"') +
+    p('M212 262H252', 'none', GOLD, 4, 'stroke-dasharray="6 8"') +
+    [280, 400, 520].map((x, i) =>
+      `<g filter="url(#sh2)">${card(x, 176, 104, 132, PAPER, 12)}</g>` +
+      r(x + 10, 186, 84, 66, [L(GOLD, .5), L(TEAL, .55), L(BRICK, .55)][i], 8) +
+      r(x + 10, 262, 62, 8, '#CFC9BF', 4) + r(x + 10, 276, 84, 6, '#E3DED5', 3) + r(x + 10, 288, 46, 6, '#E3DED5', 3) +
+      c(x + 92, 290, 8, MINT) + p(`M${x + 88} 290l3 3 6-7`, 'none', D(C, .5), 2)).join('') +
+    // returning loop
+    p('M572 176 C 620 150, 620 116, 560 112 L 130 112 C 88 112, 78 190, 100 226', 'none', L(C, .5), 2.5, 'stroke-dasharray="5 8" opacity=".7"'),
+    'A parcel moving down a line and coming off it as ready-made listings')
+};
+Object.assign(SCENES, BUILDS);
+
 // ---------------------------------------------------------------- default for anything without a scene
 // Same bespoke scene as the personal-finance slot this lesson filled.
 SCENES['personal-finance-explained'] = SCENES['personal-finance'];

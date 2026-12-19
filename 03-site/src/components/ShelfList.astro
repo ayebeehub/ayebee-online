@@ -10,8 +10,8 @@ const { items } = Astro.props;
       <h3><a href={pageHref(it)}>{it.name}</a></h3>
       <p>{it.oneLiner}</p>
       <div class="acts">
-        {live(it) && <a class="btn btn-solid" href={it.currentUrl} target="_blank" rel="noopener noreferrer">{it.type === 'experiment' ? 'Play it' : 'Open it'} ↗</a>}
-        <a class="btn" href={pageHref(it)}>{live(it) ? 'The notes' : 'Tell me when it ships'}</a>
+        {live(it) && !it.notesOnly && <a class="btn btn-solid" href={it.currentUrl} target="_blank" rel="noopener noreferrer">{it.type === 'experiment' ? 'Play it' : 'Open it'} ↗</a>}
+        <a class={`btn${it.notesOnly ? ' btn-solid' : ''}`} href={pageHref(it)}>{live(it) ? 'The notes' : 'Tell me when it ships'}</a>
       </div>
     </li>
   ))}

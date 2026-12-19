@@ -15,10 +15,14 @@ function shot(d) {
 
 function actions(d, sheet) {
   const ext = ' target="_blank" rel="noopener noreferrer"';
+  const notes = `<a class="btn${d.notesOnly ? ' btn-solid' : ''}${sheet && d.notesOnly ? ' btn-lg' : ''}" href="${esc(d.notes)}">The notes</a>`;
+  // notes-only things have no separate app: the page is the thing, so it is the only button.
+  if (d.notesOnly) return sheet
+    ? `<div class="pair">${notes}<button type="button" class="btn" data-putback>Put it back</button></div>`
+    : `<div class="acts">${notes}</div>`;
   const primary = d.live && d.open
     ? `<a class="btn btn-solid${sheet ? ' btn-lg' : ''}" href="${esc(d.open)}"${ext}>${esc(d.openLabel || 'Open it')} ↗</a>`
     : `<a class="btn btn-solid${sheet ? ' btn-lg' : ''}" href="${esc(d.notes)}#waitlist">Tell me when it ships</a>`;
-  const notes = `<a class="btn" href="${esc(d.notes)}">The notes</a>`;
   if (!sheet) return `<div class="acts">${primary}${notes}</div>`;
   return `${primary}<div class="pair">${notes}<button type="button" class="btn" data-putback>Put it back</button></div>`;
 }

@@ -938,6 +938,260 @@
       "waitlist": false,
       "related": [],
       "stack": []
+    },
+    {
+      "no": 17,
+      "slug": "itguy",
+      "name": "ITGuy",
+      "fullName": "ITGuy — AI Infrastructure Agent",
+      "type": "experiment",
+      "box": null,
+      "status": "live",
+      "url": "https://ayebee.online/make/itguy/",
+      "legacyUrls": [],
+      "index": true,
+      "notesOnly": true,
+      "oneLiner": "Manages a production VPS entirely through Telegram, on an exact-phrase approval gate.",
+      "why": "Because deploying a site should not need a laptop, a terminal and thirty focused minutes.",
+      "colors": [
+        "#16352F",
+        "#E7F1EA"
+      ],
+      "art": {
+        "glyph": "art/glyphs/itguy.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-08-19",
+      "updated": "2026-12-19",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "wegro",
+        "prospect-call-intelligence"
+      ],
+      "stack": [
+        "Hermes Agent",
+        "Docker",
+        "Telegram",
+        "Traefik",
+        "nginx"
+      ]
+    },
+    {
+      "no": 18,
+      "slug": "wegro",
+      "name": "WeGro",
+      "fullName": "WeGro — Autonomous Website Growth Engine",
+      "type": "experiment",
+      "box": null,
+      "status": "live",
+      "url": "https://ayebee.online/make/wegro/",
+      "legacyUrls": [],
+      "index": true,
+      "notesOnly": true,
+      "oneLiner": "Four agents on one shared model of the business, optimising for revenue, not rankings.",
+      "why": "Because four disconnected part-time efforts are what a small company can actually afford.",
+      "colors": [
+        "#3A4A1F",
+        "#EEF2E2"
+      ],
+      "art": {
+        "glyph": "art/glyphs/wegro.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-08-19",
+      "updated": "2026-12-19",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "itguy",
+        "ecommerce-automation"
+      ],
+      "stack": [
+        "Multi-agent system",
+        "Self-hosted",
+        "Business DNA model"
+      ]
+    },
+    {
+      "no": 19,
+      "slug": "prospect-call-intelligence",
+      "name": "Prospect Call Intelligence",
+      "fullName": "Prospect Call Intelligence — Vikraya",
+      "type": "tool",
+      "box": null,
+      "status": "live",
+      "url": "https://ayebee.online/make/prospect-call-intelligence/",
+      "legacyUrls": [],
+      "index": true,
+      "notesOnly": true,
+      "oneLiner": "Codes buyer intent and gaps out of call transcripts instead of summarising them.",
+      "why": "Because a note-taker tells you what was said, and the useful question is why it matters.",
+      "colors": [
+        "#2B2F52",
+        "#E8E9F6"
+      ],
+      "art": {
+        "glyph": "art/glyphs/prospect-call-intelligence.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-08-19",
+      "updated": "2026-12-19",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "prd-gtm",
+        "itguy"
+      ],
+      "stack": [
+        "LLM signal coding",
+        "Python workbook builder",
+        "Controlled vocabulary"
+      ],
+      "facts": {
+        "does": "Coded signal workbook from one call transcript",
+        "realOrDemo": "Real: production runs across 100+ calls",
+        "needsAccount": false,
+        "price": "Engagement, not a product"
+      }
+    },
+    {
+      "no": 20,
+      "slug": "prd-gtm",
+      "name": "PRD → GTM",
+      "fullName": "PRD → GTM Launch Pipeline",
+      "type": "tool",
+      "box": null,
+      "status": "live",
+      "url": "https://ayebee.online/make/prd-gtm/",
+      "legacyUrls": [],
+      "index": true,
+      "notesOnly": true,
+      "oneLiner": "Turns one product requirements doc into positioning, messaging and a battlecard in a pass.",
+      "why": "Because a launch package assembled by six people drifts from what the product actually does.",
+      "colors": [
+        "#7A3B12",
+        "#F9EBDF"
+      ],
+      "art": {
+        "glyph": "art/glyphs/prd-gtm.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-08-19",
+      "updated": "2026-12-19",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "prospect-call-intelligence",
+        "wegro"
+      ],
+      "stack": [
+        "Claude Cowork",
+        "Orchestrated run",
+        "One source of truth"
+      ],
+      "facts": {
+        "does": "Five deliverables from a single PRD, in one run",
+        "realOrDemo": "Real: production runs, 100–120 min each",
+        "needsAccount": false,
+        "price": "Engagement, not a product"
+      }
+    },
+    {
+      "no": 21,
+      "slug": "equity-analysis",
+      "name": "Equity Analysis",
+      "fullName": "Equity Analysis Agent",
+      "type": "tool",
+      "box": null,
+      "status": "live",
+      "url": "https://ayebee.online/make/equity-analysis/",
+      "legacyUrls": [],
+      "index": true,
+      "notesOnly": true,
+      "oneLiner": "Runs the sell-side workflow on a stock: 40+ graded checks, a DCF and a bear case.",
+      "why": "Because a verdict with no arithmetic behind it is a tip, not research.",
+      "colors": [
+        "#123B57",
+        "#E2EEF7"
+      ],
+      "art": {
+        "glyph": "art/glyphs/equity-analysis.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-08-19",
+      "updated": "2026-12-19",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "prd-gtm",
+        "prospect-call-intelligence"
+      ],
+      "stack": [
+        "India + US listed",
+        "Dual DCF",
+        "Graded scorecard"
+      ],
+      "facts": {
+        "does": "Graded verdict with entry price and a mandatory bear case",
+        "realOrDemo": "Real: six-phase framework, every parameter sourced",
+        "needsAccount": false,
+        "price": "Engagement, not a product"
+      }
+    },
+    {
+      "no": 22,
+      "slug": "ecommerce-automation",
+      "name": "E-commerce Automation",
+      "fullName": "E-commerce Listing Automation",
+      "type": "tool",
+      "box": null,
+      "status": "live",
+      "url": "https://ayebee.online/make/ecommerce-automation/",
+      "legacyUrls": [],
+      "index": true,
+      "notesOnly": true,
+      "oneLiner": "Takes product data to platform-ready listings — visuals, copy, attributes — in one run.",
+      "why": "Because listing two hundred SKUs by hand is the bottleneck between stock and selling it.",
+      "colors": [
+        "#4A2A45",
+        "#F3E7F0"
+      ],
+      "art": {
+        "glyph": "art/glyphs/ecommerce-automation.svg",
+        "cover": null,
+        "screen": null,
+        "shot": null
+      },
+      "launched": "2026-08-19",
+      "updated": "2026-12-19",
+      "featured": false,
+      "waitlist": false,
+      "related": [
+        "wegro",
+        "prd-gtm"
+      ],
+      "stack": [
+        "OpenClaw",
+        "Bulk batch pipeline",
+        "Attribute mapping"
+      ],
+      "facts": {
+        "does": "Full listing set for 50–200 SKUs per batch",
+        "realOrDemo": "Real: production batches, ~75% time saved",
+        "needsAccount": false,
+        "price": "Engagement, not a product"
+      }
     }
   ]
 }

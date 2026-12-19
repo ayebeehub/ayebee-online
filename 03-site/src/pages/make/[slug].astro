@@ -11,7 +11,7 @@ import FormsScript from '../../components/FormsScript.astro';
 import { glyphSvg } from '../../lib/glyphs.mjs';
 import {
   ctx, noLabel, TYPE_LABEL, STATUS_LABEL, SHELF_PATH, SHELF_LABEL, notesFor, mdToHtml, mdInline, isList, listItems,
-  logFor, fmtDate, fmtMonth, live, hasPage, boxBySlug, itemBySlug, pageHref, mix,
+  logFor, fmtDate, fmtMonth, live, hasPage, boxBySlug, itemBySlug, pageHref, mix, shelfOrder,
 } from '../../lib/site.mjs';
 
 export function getStaticPaths() {
@@ -42,8 +42,11 @@ const tiles = (it.type === 'lesson' ? [
 ] : []).filter(([, v]) => v != null && v !== '');
 const forLine = N['for'] || f.for || null;
 
-// lifted shelf: the item with its box-set siblings (lessons), or alone with its shelf neighbours
-const shelfMates = box ? box.items : ctx.ordered.filter(i => i.type === it.type && i.status !== 'retired').slice(0, 3);
+// lifted shelf: the item with its box-set siblings (lessons), or the whole shelf it lives on,
+// in the same order the shelf page uses. The row scrolls; nothing is dropped for space.
+const shelfMates = box
+  ? box.items
+  : shelfOrder(ctx.items.filter(i => i.type === it.type && i.status !== 'retired'));
 const mates = shelfMates.some(m => m.slug === it.slug) ? shelfMates : [it];
 
 const crumbs = [{ name: 'The shelf', url: '/' }, { name: SHELF_LABEL[it.shelf], url: shelfHref }];
@@ -58,7 +61,12 @@ const caption = N['caption'] || null;
 const related = (it.related || []).map(r => typeof r === 'string' ? itemBySlug(r) : r).filter(Boolean);
 const relatedThings = related.filter(r => r.slug && hasPage(r));
 const relatedPosts = related.filter(r => !r.slug && r.url);
-const meanwhile = building ? [...relatedThings.filter(live), ...ctx.ordered.filter(i => live(i) && i.type !== 'talk')].filter((v, i, a) => a.findIndex(x => x.slug === v.slug) === i).slice(0, 2) : [];
+// the third rail card: on a building page it suggests what already exists; on a live page it shows
+// two other live things, so the rail always carries three cards to ride along with the text.
+const meanwhilePool = building
+  ? [...relatedThings.filter(live), ...ctx.ordered.filter(i => live(i) && i.type !== 'talk')]
+  : ctx.ordered.filter(i => live(i) && i.type !== 'talk' && i.slug !== it.slug && !relatedThings.some(r => r.slug === i.slug));
+const meanwhile = meanwhilePool.filter((v, i, a) => a.findIndex(x => x.slug === v.slug) === i).slice(0, 2);
 const defaultCloser = building ? 'Not ready yet. The rest of the shelf is.'
   : it.type === 'experiment' ? 'It is small. It is also on the shelf.'
   : it.type === 'tool' ? `${it.name} is one click away.` : 'The lesson is one click away.';
@@ -102,7 +110,7 @@ const expected = building ? (it.expected ? `Still on the workbench, expected aro
           {date && <p class="url-under">{date}</p>}
           {building && <p style="margin:0;font-size:16px;color:var(--ink-soft)">{expected}</p>}
           {building && <WaitlistForm item={it} />}
-          {!building && it.reachable && (
+          {!building && it.reachable && !it.notesOnly && (
             <>
               <div class="acts top-open">
                 <a class="btn btn-solid btn-lg" href={it.currentUrl} target="_blank" rel="noopener noreferrer">{openWord} ↗</a>
@@ -229,14 +237,15 @@ const expected = building ? (it.expected ? `Still on the workbench, expected aro
     <section class="panel-paper closer">
       <h2>{closer}</h2>
       <div class="acts">
-        {isLive && <a class="btn btn-solid btn-lg" href={it.currentUrl} target="_blank" rel="noopener noreferrer">{openWord} ↗</a>}
+        {isLive && !it.notesOnly && <a class="btn btn-solid btn-lg" href={it.currentUrl} target="_blank" rel="noopener noreferrer">{openWord} ↗</a>}
         {building && <a class="btn btn-solid btn-lg" href="#waitlist">Tell me when it ships</a>}
+        {isLive && it.notesOnly && <a class="btn btn-solid btn-lg" href="/contact/">Talk to me about it</a>}
         <a class="btn btn-lg" href="/">Back to the shelf</a>
       </div>
     </section>
   </div>
 
-  {isLive && (
+  {isLive && !it.notesOnly && (
     <div class="sticky-open">
       <a class="btn btn-solid" href={it.currentUrl} target="_blank" rel="noopener noreferrer">{openWord} ↗</a>
       <button type="button" class="btn share" aria-label="Share" data-share={it.pageUrl} data-title={it.name}>

@@ -59,6 +59,18 @@ export const GLYPHS = {
   _book: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6"/>',
   // AyeBee Talks. A microphone
   'ayebee-talks': '<rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/>',
+  // ITGuy. A chat bubble that drives a server: prompt + reply
+  itguy: '<path d="M3.5 5.5h17v10.5H9.5L5 20v-4H3.5z"/><path d="M7.5 9l-2 2 2 2"/><path d="M11.5 13h5"/>',
+  // WeGro. Four rising bars with a growth arrow
+  wegro: '<path d="M3 20.5h18"/><path d="M6.5 20.5V14"/><path d="M11 20.5V10.5"/><path d="M15.5 20.5V7.5"/><path d="M20 15V4.5"/><path d="M17.5 7l2.5-2.5L22.5 7"/>',
+  // Prospect Call Intelligence. A waveform resolving into coded tags
+  'prospect-call-intelligence': '<path d="M3 12h1.5"/><path d="M7 8.5v7"/><path d="M10.5 4.5v15"/><path d="M14 9.5v5"/><rect x="17.5" y="3.5" width="4" height="2.6" rx=".8"/><rect x="17.5" y="10.7" width="4" height="2.6" rx=".8"/><rect x="17.5" y="17.9" width="4" height="2.6" rx=".8"/>',
+  // PRD to GTM. One document fanning into a package of outputs
+  'prd-gtm': '<rect x="2.5" y="4.5" width="6.5" height="15" rx="1.5"/><path d="M9 12h3"/><path d="M12 12l2.5-6.5"/><path d="M12 12h2.5"/><path d="M12 12l2.5 6.5"/><rect x="15.5" y="3" width="6" height="4" rx="1"/><rect x="15.5" y="10" width="6" height="4" rx="1"/><rect x="15.5" y="17" width="6" height="4" rx="1"/>',
+  // Equity Analysis. Candles against a graded axis
+  'equity-analysis': '<path d="M3 20.5h18"/><path d="M6.5 16.5V9.5"/><rect x="5" y="11" width="3" height="4" rx=".6"/><path d="M11 14V4.5"/><rect x="9.5" y="6" width="3" height="5.5" rx=".6"/><path d="M15.5 17.5V8"/><rect x="14" y="9.5" width="3" height="5" rx=".6"/><path d="M18.5 6.5l1.8-1.8"/><path d="M20.6 8.6h-2.4"/><path d="M20.6 8.6V6.2"/>',
+  // E-commerce Listing Automation. A parcel with its label
+  'ecommerce-automation': '<path d="M3 7.5l9-4 9 4v9l-9 4-9-4z"/><path d="M3 7.5l9 4 9-4"/><path d="M12 11.5v9"/><path d="M16.5 13.2v2.2"/><path d="M16.5 17.6v1"/>',
 };
 
 // Same glyph as the personalised box's flagship lesson.

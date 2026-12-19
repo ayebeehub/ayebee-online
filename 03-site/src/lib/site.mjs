@@ -58,8 +58,20 @@ const inline = s => esc(s)
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 export const isList = md => md.split('\n').every(l => /^\s*-\s+/.test(l) || !l.trim());
 export const listItems = md => md.split('\n').filter(l => /^\s*-\s+/.test(l)).map(l => inline(l.replace(/^\s*-\s+/, '')));
-export const mdToHtml = md => md.split(/\n{2,}/).map(block =>
-  isList(block) ? `<ul>${listItems(block).map(li => `<li>${li}</li>`).join('')}</ul>` : `<p>${inline(block.replace(/\n/g, ' '))}</p>`).join('');
+// A block that is nothing but an image becomes a figure. `![caption](/path)` = framed screenshot,
+// `!p[caption](/path)` = plain image (portraits, diagrams). Nothing else in the kit uses this syntax.
+const FIG = /^(!p?)\[(.*)\]\(([^)\s]+)\)$/;
+export const mdToHtml = md => md.split(/\n{2,}/).map(block => {
+  const m = FIG.exec(block.trim());
+  if (m) {
+    const plain = m[1] === '!p';
+    const cap = inline(m[2]);
+    const src = m[3];
+    return `<figure class="${plain ? 'plain' : 'frame'}"><img src="${src}" alt="${cap.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" />` +
+      (m[2] ? `<figcaption>${cap}</figcaption>` : '') + '</figure>';
+  }
+  return isList(block) ? `<ul>${listItems(block).map(li => `<li>${li}</li>`).join('')}</ul>` : `<p>${inline(block.replace(/\n/g, ' '))}</p>`;
+}).join('');
 export const mdInline = md => inline(md.replace(/\n/g, ' '));
 
 // ---------- display helpers ----------
@@ -131,7 +143,8 @@ export function cardData(it) {
     shot: it.art?.shot ? (/^https?:/.test(it.art.shot) ? it.art.shot : '/' + it.art.shot.replace(/^\//, '')) : null,
     // the card picture: registry art.card (a photo or chart) if set, else the generated illustration
     art: it.art?.card ? (/^https?:/.test(it.art.card) ? it.art.card : '/' + it.art.card.replace(/^\//, '')) : `/art/cards/${it.slug}.svg`,
-    open: live(it) ? it.currentUrl : null,
+    open: live(it) && !it.notesOnly ? it.currentUrl : null,
+    notesOnly: !!it.notesOnly,
     openLabel: it.type === 'experiment' ? 'Play it' : 'Open it',
     notes: pageHref(it),
     box: it.box,

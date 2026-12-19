@@ -15,10 +15,10 @@ This repository is the **source of the site** — the registry that describes ev
 | ![Homepage shelf](docs/screenshots/01-home-shelf.png) | **The shelf** — `ayebee.online/`. Four shelves, one page: lessons as book spines and box sets, tools as devices, experiments as cartridges, talks as tapes. |
 | ![Tools shelf](docs/screenshots/02-tools-shelf.png) | **Tools** — `ayebee.online/tools/`. Live tools plus the ones still being built. |
 | ![Experiments shelf](docs/screenshots/03-lab-shelf.png) | **Experiments** — `ayebee.online/lab/`. |
-| ![Item page](docs/screenshots/04-item-page-daru.png) | **An item page** — `ayebee.online/make/daru/`. What it is, why it was built, what you get, and the one action that opens it. |
+| ![Item page](docs/screenshots/04-item-page-itguy.png) | **An item page** — `ayebee.online/make/itguy/`. The whole shelf it belongs to across the top, then what it is, why it was built, and what it does — with the side rail pinned beside the text. |
 | ![Lessons home](docs/screenshots/05-lessons-home.png) | **Lessons home** — `lessons.ayebee.online/`. The index of every interactive lesson. |
 
-Screenshots are full-page captures at 1440 px wide, taken from the live production site.
+Screenshots are full-page captures at 1440 px wide, taken from the live production site (refreshed 19 December 2026).
 
 ---
 
@@ -27,13 +27,23 @@ Screenshots are full-page captures at 1440 px wide, taken from the live producti
 A single shelf with four sections, all driven by one data file:
 
 - **Lessons** — interactive, self-contained guides (AI, personal finance, investing, owning your data, inner work). Grouped into five box sets; each lesson is its own folder on the lessons host.
-- **Tools** — things AB needed and could not find, so he built them. Each has its own hostname and its own page.
+- **Tools** — things AB needed and could not find, so he built them. Most run on their own hostname; four recent builds are documented on their page alone, with no separate app behind them.
 - **Experiments** — small things built mainly to see whether they would work.
 - **Talks** — the AyeBee Talks YouTube series, pulled from the channel feed.
 
-Current inventory: **21 registry items** — 9 live lessons + 4 in progress, 3 live tools + 1 in progress, 3 live experiments, 1 talk series — across **5 box sets**.
+Current inventory: **27 registry items** — 9 live lessons + 4 in progress, 7 live tools + 1 in progress, 5 live experiments, 1 talk series — across **5 box sets**. Six of the tools and experiments are **notes-only**: the page is the whole thing.
 
 The site deliberately counts only what is finished: the homepage totals say "9 live lessons", never "13 lessons".
+
+### Notes-only items
+
+Six registry entries — `itguy`, `wegro`, `prospect-call-intelligence`, `prd-gtm`, `equity-analysis`, `ecommerce-automation` — describe work that has no separate app to open. They carry `"notesOnly": true`, which changes three things and nothing else:
+
+- the shelf card offers only **The notes** (no "Open it" / "Play it", and no fallback to the waitlist button);
+- the item page has no open CTA — its closer points at `/contact/`;
+- the page's top half shows the **whole shelf** the item belongs to, wrapped on wide screens and scrollable on phones, every card linking to its own page.
+
+Everything else about them is a normal item: registry entry, content file, bespoke card art, glyph and share card.
 
 ---
 

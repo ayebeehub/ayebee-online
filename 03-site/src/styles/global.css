@@ -281,8 +281,13 @@ main { display: block; }
 /* slug page */
 .slug-top { display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch; }
 .lift-wrap { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; }
-.lift-shelf { flex: 1; background: var(--recess); border-radius: 12px; box-shadow: inset 0 3px 8px rgba(40, 30, 20, .18); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; min-height: 380px; }
-.lift-shelf .row { justify-content: center; overflow: visible; gap: 14px; padding: 56px 24px 0; scroll-snap-type: none; }
+.lift-shelf { flex: 1; background: var(--recess); border-radius: 12px; box-shadow: inset 0 3px 8px rgba(40, 30, 20, .18); display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; min-height: 380px; height: auto; }
+/* the whole shelf sits here. Wide screens wrap it into rows so nothing is hidden;
+   narrow screens scroll it sideways, which is how every other shelf row behaves on a phone. */
+.lift-shelf .row { justify-content: center; flex-wrap: wrap; overflow: visible; gap: 14px 10px; padding: 56px 16px 8px; scroll-snap-type: none; }
+@media (max-width: 1099px) {
+  .lift-shelf .row { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overflow-y: hidden; padding: 56px 16px 8px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--wood) transparent; }
+}
 .lift-shelf .plank { border-radius: 0; height: 20px; box-shadow: none; margin: 0; }
 .lift-shelf .obj { cursor: default; }
 .lift-shelf a.obj { cursor: pointer; }
@@ -299,6 +304,11 @@ main { display: block; }
 .slug-main { flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 44px; }
 .slug-main .what { font-size: 22px; line-height: 1.5; max-width: 720px; color: var(--ink); }
 .slug-side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+/* the rail rides along with the text on wide screens */
+@media (min-width: 1100px) {
+  .slug-side { position: sticky; top: 24px; align-self: flex-start; max-height: calc(100vh - 48px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .slug-side::-webkit-scrollbar { width: 6px; } .slug-side::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 3px; }
+}
 .side-box { background: var(--paper); border-radius: 16px; padding: 22px; }
 .tiles { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; max-width: 760px; }
 .tiles div { background: var(--paper); border-radius: 12px; padding: 16px; }
@@ -309,6 +319,11 @@ main { display: block; }
 .frame { background: #2B2D33; border-radius: 22px; padding: 14px; max-width: 900px; }
 .frame .shot { border-radius: 10px; }
 .frame figcaption { color: #B5AFA4; font-family: var(--mono); font-size: 12px; padding: 10px 4px 0; }
+.frame img, .plain img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.slug-main figure { margin: 26px 0; }
+.slug-main figure.frame { max-width: 100%; }
+.slug-main figure.plain { max-width: 420px; }
+.plain figcaption { color: var(--ink-quiet); font-family: var(--mono); font-size: 12px; padding: 10px 2px 0; }
 .chipset { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .chipset li { font-family: var(--mono); font-size: 12px; border: 1.5px solid var(--rule); border-radius: 999px; padding: 6px 12px; }
 .loglist { list-style: none; margin: 0; padding: 0; font-size: 17px; }
